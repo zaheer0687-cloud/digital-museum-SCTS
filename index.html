@@ -1,0 +1,3081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="canopy">
+  <title>Soil Conservation Training School, Miran Sahib — Digital Forest Museum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy Earth Strata (Day Mode) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-elevated: #fdfaf4;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2f6f44;
+      --warning: #a3661d;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Specimen SVG Tokens (Day) */
+      --spec-stage-bg: #232824;
+      --spec-stage-grid: #303731;
+      --spec-stage-ink: #e9e4d8;
+      --spec-wood-light: #d7b88c;
+      --spec-wood-mid: #b38352;
+      --spec-wood-dark: #6b4528;
+      --spec-wood-red: #8c4632;
+      --spec-wood-white: #ece5d5;
+      --spec-bark-dark: #43372f;
+      --spec-bark-silver: #cfd3cc;
+      --spec-foliage: #437a55;
+      --spec-foliage-dark: #254f34;
+      --spec-resin: #d99b38;
+      --spec-stone-1: #8f8a80;
+      --spec-stone-2: #b9b1a2;
+      --spec-stone-3: #6b5344;
+      --spec-paper: #f6f0e4;
+      --spec-gold: #c29b45;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type Scale (Dashboard) */
+      --display-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+      --headline-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 0.875rem;
+      --space-lg: 1.25rem;
+      --space-xl: 2rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --border-soft: 1px solid rgb(203 197 184 / 0.72);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.25);
+      --edit-glow: 0 0 0 2px var(--tertiary);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    [data-theme="night"] {
+      color-scheme: dark;
+      --background: #181d19;
+      --surface-container-low: #202722;
+      --surface-container: #28312a;
+      --surface-container-high: #323d35;
+      --surface-elevated: #232b25;
+
+      --on-surface: #ece8df;
+      --on-surface-variant: #c2c7be;
+
+      --outline: #79837a;
+      --outline-variant: #3b463d;
+
+      --primary: #82c995;
+      --on-primary: #0d2615;
+      --primary-container: #234730;
+      --on-primary-container: #d8efe0;
+      --secondary: #a8b0a7;
+      --tertiary: #e0b472;
+      --tertiary-container: #4a3519;
+      --on-tertiary-container: #f6ddb3;
+      --error: #e8726f;
+      --on-error: #2b0908;
+
+      --positive: #82c995;
+      --warning: #e0b472;
+      --focus: #82c995;
+
+      --data-1: #82c995;
+      --data-2: #e0b472;
+      --data-3: #df8e73;
+      --data-4: #7fb2c4;
+      --data-context: #5e665f;
+
+      --spec-stage-bg: #111512;
+      --spec-stage-grid: #1e2520;
+      --spec-stage-ink: #ece8df;
+      --spec-paper: #2a322c;
+
+      --shadow-soft: 0 6px 24px rgb(0 0 0 / 0.28);
+      --shadow-soft-hover: 0 10px 30px rgb(0 0 0 / 0.38);
+      --border-soft: 1px solid rgb(95 109 98 / 0.45);
+      --focus-glow: 0 0 0 3px rgb(130 201 149 / 0.28);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* App Shell: Single Screen on Desktop */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      background: var(--background);
+    }
+
+    /* Clean Header */
+    .museum-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+      z-index: 40;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .insignia-wrap {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-soft);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 2px 0 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      flex: 0 1 auto;
+    }
+
+    /* Search Dropdown */
+    .search-field-group {
+      position: relative;
+      width: clamp(230px, 24vw, 350px);
+    }
+
+    .control-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 3px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 34px 0 32px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 10px;
+      pointer-events: none;
+      color: var(--secondary);
+      display: flex;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--secondary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .search-clear-btn.is-visible { display: inline-flex; }
+    .search-clear-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: min(440px, 92vw);
+      background: var(--surface-elevated);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-soft-hover);
+      display: none;
+      flex-direction: column;
+      max-height: 380px;
+      overflow: hidden;
+      z-index: 90;
+    }
+    .search-dropdown.is-open { display: flex; }
+
+    .search-dropdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .search-results-list {
+      overflow-y: auto;
+      max-height: 332px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .search-item-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      padding: 8px 10px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-item-btn:hover, .search-item-btn:focus-visible {
+      background: var(--surface-container-low);
+    }
+
+    .search-code-pill {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .search-item-main {
+      min-width: 0;
+    }
+    .search-item-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-item-sci {
+      font-style: italic;
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-col-badge {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    /* Header Toggle Buttons */
+    .header-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .header-btn:hover { background: var(--surface-container-high); }
+    .header-btn:active { transform: translateY(1px); }
+    .header-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .header-btn.is-studio-active[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Main Workspace */
+    .museum-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* OVERVIEW: 6 DASHBOARD TILES */
+    .overview-view {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .overview-view.is-hidden { display: none; }
+
+    .tiles-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .museum-tile {
+      position: relative;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      overflow: hidden;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .museum-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+      background: var(--surface-elevated);
+    }
+    .museum-tile.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .museum-tile.is-leaf-highlight:hover {
+      background: var(--primary-container);
+      filter: brightness(0.98);
+    }
+
+    .tile-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tile-index-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .museum-tile.is-leaf-highlight .tile-index-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tile-count-chip {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-container);
+    }
+    .museum-tile.is-leaf-highlight .tile-count-chip {
+      background: rgb(255 255 255 / 0.35);
+      color: var(--on-primary-container);
+    }
+
+    .tile-visual-band {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-sm) 0;
+    }
+
+    .tile-icon-emblem {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      background: var(--surface-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+    .museum-tile.is-leaf-highlight .tile-icon-emblem {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tile-heading {
+      font-family: var(--font-headline);
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 4px 0;
+    }
+
+    .tile-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .museum-tile.is-leaf-highlight .tile-sub {
+      color: var(--on-primary-container);
+    }
+
+    .tile-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--secondary);
+    }
+    .museum-tile.is-leaf-highlight .tile-footer-row {
+      color: var(--on-primary-container);
+    }
+
+    .tile-open-cue {
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .museum-tile.is-leaf-highlight .tile-open-cue {
+      color: var(--on-primary-container);
+    }
+
+    /* DETAIL WORKSPACE: 1/5 LEFT PANE : 4/5 RIGHT PANE */
+    .detail-view {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(215px, 1fr) minmax(0, 4fr);
+      overflow: hidden;
+    }
+    .detail-view.is-hidden { display: none; }
+
+    /* 1/5 Left Pane */
+    .left-pane {
+      background: var(--surface-container-low);
+      border-right: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .left-pane-top {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-container);
+    }
+
+    .back-btn {
+      width: 100%;
+      height: 36px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .back-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .left-pane-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .left-pane-title {
+      font-family: var(--font-headline);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .left-pane-count {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      flex: 0 0 auto;
+    }
+
+    .left-sample-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sample-row-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .sample-row-btn:hover { background: var(--surface-container); }
+    .sample-row-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .sample-row-num {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      opacity: 0.85;
+      min-width: 28px;
+    }
+    .sample-row-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 4/5 Right Main Detail Pane */
+    .detail-main-pane {
+      min-width: 0;
+      min-height: 0;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--background);
+    }
+
+    .specimen-detail-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: var(--space-lg);
+      overflow: hidden;
+    }
+    .specimen-detail-layout.is-hidden { display: none; }
+
+    /* Media Viewer Card */
+    .media-viewer-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: var(--space-sm);
+    }
+
+    .carousel-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex: 0 0 auto;
+    }
+
+    .slot-tabs {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: var(--rounded);
+      gap: 3px;
+    }
+
+    .slot-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .slot-tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Dedicated + / - Zoom Controls (no slider) */
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .zoom-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      border: var(--border-soft);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .zoom-btn:hover { background: var(--primary-container); color: var(--on-primary-container); }
+
+    .zoom-readout-btn {
+      min-width: 58px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: var(--border-soft);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .zoom-readout-btn:hover { background: var(--surface-container-high); }
+
+    /* Enlarged Image Box */
+    .carousel-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 280px;
+      border-radius: var(--rounded);
+      background-color: var(--spec-stage-bg);
+      background-image:
+        linear-gradient(to right, var(--spec-stage-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--spec-stage-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      border: var(--border-soft);
+    }
+    .carousel-viewport:active { cursor: grabbing; }
+
+    .carousel-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform var(--dur-micro) var(--ease-out);
+      padding: var(--space-md);
+    }
+
+    .carousel-stage svg,
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .carousel-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      border: 1px solid rgb(255 255 255 / 0.25);
+      background: rgb(24 29 25 / 0.72);
+      color: var(--spec-stage-ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .carousel-arrow-btn:hover { background: var(--primary); color: var(--on-primary); }
+    .carousel-arrow-btn.is-prev { left: 10px; }
+    .carousel-arrow-btn.is-next { right: 10px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background: rgb(24 29 25 / 0.68);
+      z-index: 5;
+    }
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      padding: 0;
+      background: rgb(255 255 255 / 0.35);
+      cursor: pointer;
+    }
+    .carousel-dot.is-active {
+      background: var(--primary-container);
+      width: 20px;
+    }
+
+    .carousel-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      flex: 0 0 auto;
+    }
+
+    /* Curatorial Dossier Column */
+    .dossier-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      gap: var(--space-md);
+    }
+
+    .dossier-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-pill {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .badge-pill.is-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-pill.is-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .dossier-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .dossier-botanical {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 4px 0 0 0;
+    }
+
+    .dossier-local-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .dossier-local-row.is-hidden { display: none; }
+
+    .dossier-section {
+      background: var(--surface-elevated);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    .dossier-section-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 5px 0;
+    }
+
+    .dossier-section-body {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .dossier-extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .extra-kv-box {
+      background: var(--surface-container);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .extra-kv-key {
+      font-family: var(--font-label);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .extra-kv-val {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .dossier-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    .action-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { background: var(--surface-container-high); }
+    .action-btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .action-btn.is-hidden { display: none; }
+
+    /* Studio Edit Inline Styling */
+    [data-studio-edit="true"] .editable-field {
+      outline: 1.5px dashed var(--tertiary);
+      outline-offset: 3px;
+      border-radius: 4px;
+      padding: 2px 4px;
+      cursor: text;
+      background: rgb(242 212 167 / 0.14);
+    }
+    [data-studio-edit="true"] .editable-field:focus {
+      outline: 2px solid var(--tertiary);
+      background: var(--surface-elevated);
+    }
+
+    .studio-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 7px 10px;
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    [data-studio-edit="true"] .studio-toolbar { display: flex; }
+
+    .studio-mini-btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 4px 9px;
+      background: var(--on-tertiary-container);
+      color: var(--surface-elevated);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* MODULE / BOARD WORKSPACE (Tile 6 & Timber Board 6x7) */
+    .module-detail-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      gap: var(--space-md);
+    }
+    .module-detail-layout.is-hidden { display: none; }
+
+    .module-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .module-panel {
+      background: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .module-panel.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .module-h2 {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 6px 0;
+    }
+
+    .module-h3 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-box {
+      background: var(--surface-elevated);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 10px 12px;
+    }
+    .kpi-num {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .kpi-cap {
+      font-family: var(--font-label);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    /* 6x7 Comparative Suitability Board */
+    .board-grid-6x7 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .board-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .board-col-head {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 5px;
+      border-radius: 6px;
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .board-slot {
+      min-height: 52px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: var(--border-soft);
+      background: var(--surface-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .board-slot:hover:not(.is-empty) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .board-slot.is-linked {
+      border-left: 3px solid var(--primary);
+    }
+    .board-slot.is-current-highlight {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .board-slot.is-empty {
+      background: transparent;
+      border-style: dashed;
+      opacity: 0.45;
+      cursor: default;
+    }
+    .board-slot-coord {
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      opacity: 0.72;
+    }
+    .board-slot-name {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .board-slot-refs {
+      font-family: var(--font-label);
+      font-size: 0.62rem;
+      color: var(--tertiary);
+      margin-top: 2px;
+    }
+    .board-slot.is-current-highlight .board-slot-refs {
+      color: var(--on-primary);
+    }
+
+    /* Zonation interactive buttons */
+    .zone-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .zone-btn {
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .zone-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Almanac 12-month strip (Canopy treatment) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: var(--border-soft);
+    }
+    .season-cells { display: flex; gap: 3px; flex-wrap: wrap; }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      width: 21px;
+      height: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 7px 10px;
+      border-bottom: var(--border-soft);
+    }
+    .data-table td {
+      padding: 7px 10px;
+      border-bottom: var(--border-soft);
+      color: var(--on-surface);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Responsive Fallbacks */
+    @media (max-width: 1024px) {
+      .app-shell { height: auto; max-height: none; overflow: visible; }
+      .museum-main, .overview-view, .detail-view { overflow: visible; }
+      .tiles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+      }
+      .detail-view {
+        grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+      }
+      .specimen-detail-layout {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .carousel-viewport { min-height: 320px; }
+    }
+
+    @media (max-width: 640px) {
+      .museum-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-sm) var(--space-md);
+      }
+      .header-controls {
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .search-field-group {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+      .tiles-grid {
+        grid-template-columns: 1fr;
+      }
+      .detail-view {
+        grid-template-columns: 1fr;
+      }
+      .left-sample-list {
+        max-height: 200px;
+      }
+      .kpi-strip, .zone-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .board-grid-6x7 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="app-shell" data-theme="day" data-studio-edit="false">
+    <!-- Clean Header -->
+    <header class="museum-header">
+      <div class="brand-lockup" onclick="returnToOverview()" role="button" tabindex="0" aria-label="Return to Digital Forest Museum overview" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();returnToOverview();}">
+        <div class="insignia-wrap" aria-hidden="true">
+          <!-- J&K Forest Department Crest Insignia -->
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2" />
+            <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2" />
+            <path d="M24 9 L16 21 H20.5 L14 31 H34 L27.5 21 H32 L24 9 Z" fill="currentColor" opacity="0.92" />
+            <rect x="22.3" y="31" width="3.4" height="5" fill="currentColor" />
+            <path d="M11 37 Q24 33.5 37 37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M9 24 C9 16 14 10 18 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+            <path d="M39 24 C39 16 34 10 30 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Soil Conservation Training School, Miran Sahib</h1>
+          <p class="brand-subtitle">J&amp;K Forest Department &bull; Digital Forest Museum</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-field-group">
+          <label for="search-input" class="control-label">Search All Specimens</label>
+          <div class="search-input-wrap">
+            <span class="search-icon-left" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input id="search-input" class="search-input" type="text" autocomplete="off" placeholder="Search name, taxon, #no…" oninput="handleSearchInput(this.value)" onfocus="openSearchDropdown()" aria-expanded="false" aria-controls="search-dropdown">
+            <button id="search-clear-btn" class="search-clear-btn" type="button" onclick="clearSearchInput()" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Available specimens across all collections">
+            <div class="search-dropdown-head">
+              <span>All Museum Specimens</span>
+              <span id="search-count-badge">106 entries</span>
+            </div>
+            <div id="search-results-list" class="search-results-list"></div>
+          </div>
+        </div>
+
+        <button id="theme-toggle-btn" class="header-btn" type="button" onclick="toggleTheme()" aria-pressed="false" title="Toggle Day and Night theme">
+          <span aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span id="theme-toggle-label">Day</span>
+        </button>
+
+        <button id="studio-toggle-btn" class="header-btn is-studio-active" type="button" onclick="toggleStudioEdit()" aria-pressed="false" title="Toggle Studio Edit Mode">
+          <span aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span id="studio-toggle-label">Studio Edit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Single-Screen Workspace -->
+    <main class="museum-main">
+      <!-- 6 Dashboard Tiles Overview -->
+      <section id="overview-view" class="overview-view" aria-label="Museum Collections">
+        <div id="tiles-grid" class="tiles-grid"></div>
+      </section>
+
+      <!-- 1/5 Left Pane : 4/5 Right Detail Pane -->
+      <section id="detail-view" class="detail-view is-hidden" aria-label="Collection Explorer">
+        <aside class="left-pane" aria-label="Specimen List">
+          <div class="left-pane-top">
+            <button id="back-overview-btn" class="back-btn" type="button" onclick="returnToOverview()">
+              <span aria-hidden="true">&larr;</span> All 6 Collections
+            </button>
+            <div class="left-pane-meta">
+              <h2 id="left-pane-title" class="left-pane-title">Collection</h2>
+              <span id="left-pane-count" class="left-pane-count">0</span>
+            </div>
+          </div>
+          <div id="left-sample-list" class="left-sample-list" role="list"></div>
+        </aside>
+
+        <div id="detail-main-pane" class="detail-main-pane">
+          <!-- Standard Specimen View (Collections 1–5) -->
+          <div id="specimen-detail-layout" class="specimen-detail-layout">
+            <div class="media-viewer-panel">
+              <div class="carousel-topbar">
+                <div class="slot-tabs" role="tablist" aria-label="Specimen media slots">
+                  <button id="carousel-tab-1" class="slot-tab-btn is-active" type="button" role="tab" aria-selected="true" onclick="setCarouselSlot(0)">Slot 1</button>
+                  <button id="carousel-tab-2" class="slot-tab-btn" type="button" role="tab" aria-selected="false" onclick="setCarouselSlot(1)">Slot 2</button>
+                </div>
+                <div class="zoom-controls" aria-label="Image zoom controls">
+                  <button id="zoom-out-btn" class="zoom-btn" type="button" onclick="adjustZoom(-0.2)" aria-label="Zoom out">&minus;</button>
+                  <button id="zoom-reset-btn" class="zoom-readout-btn" type="button" onclick="resetZoom()" title="Reset zoom and pan">
+                    <span id="zoom-readout">100%</span>
+                  </button>
+                  <button id="zoom-in-btn" class="zoom-btn" type="button" onclick="adjustZoom(0.2)" aria-label="Zoom in">+</button>
+                </div>
+              </div>
+
+              <div id="carousel-viewport" class="carousel-viewport" onmousedown="startPan(event)" onmousemove="movePan(event)" onmouseup="endPan()" onmouseleave="endPan()">
+                <button id="carousel-prev-btn" class="carousel-arrow-btn is-prev" type="button" onclick="stepCarousel(-1)" aria-label="Previous photo slot">&lsaquo;</button>
+                <div id="carousel-stage" class="carousel-stage"></div>
+                <button id="carousel-next-btn" class="carousel-arrow-btn is-next" type="button" onclick="stepCarousel(1)" aria-label="Next photo slot">&rsaquo;</button>
+                <div class="carousel-dots" aria-hidden="true">
+                  <button id="carousel-dot-1" class="carousel-dot is-active" type="button" onclick="setCarouselSlot(0)" tabindex="-1"></button>
+                  <button id="carousel-dot-2" class="carousel-dot" type="button" onclick="setCarouselSlot(1)" tabindex="-1"></button>
+                </div>
+              </div>
+
+              <div class="carousel-caption-bar">
+                <span id="carousel-slot-caption">Slot 1 &bull; Specimen Plate</span>
+                <span>Drag canvas when zoomed &bull; Sub-scale zoom down to 40%</span>
+              </div>
+            </div>
+
+            <div class="dossier-panel">
+              <div id="studio-status-bar" class="studio-toolbar">
+                <span>Studio Edit Active &mdash; Click highlighted text to edit inline</span>
+                <div style="display:flex; gap:6px;">
+                  <button id="studio-export-btn" class="studio-mini-btn" type="button" onclick="exportEdits()">Export CSV</button>
+                  <button id="studio-reset-btn" class="studio-mini-btn" type="button" onclick="resetCurrentEdits(this)">Reset Edits</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="dossier-badges-row">
+                  <span id="dossier-collection-tag" class="badge-pill is-primary">Xylarium</span>
+                  <span id="dossier-number" class="badge-pill">#01</span>
+                  <span id="dossier-board-badge" class="badge-pill is-ochre">Board Slot</span>
+                </div>
+                <h2 id="dossier-common-name" class="dossier-title editable-field" data-edit-field="commonName" onblur="commitInlineEdit(this)">Specimen Title</h2>
+                <p id="dossier-botanical-name" class="dossier-botanical editable-field" data-edit-field="botanicalName" onblur="commitInlineEdit(this)">Botanical Name</p>
+                <div id="dossier-local-name-row" class="dossier-local-row">
+                  <span>Local Name:</span>
+                  <span id="dossier-local-name" class="editable-field" data-edit-field="localName" onblur="commitInlineEdit(this)">&mdash;</span>
+                </div>
+              </div>
+
+              <div class="dossier-section">
+                <h3 class="dossier-section-label">Characteristics</h3>
+                <p id="dossier-characteristics" class="dossier-section-body editable-field" data-edit-field="characteristics" onblur="commitInlineEdit(this)">&mdash;</p>
+              </div>
+
+              <div class="dossier-section">
+                <h3 class="dossier-section-label">Uses &amp; Applications</h3>
+                <p id="dossier-uses" class="dossier-section-body editable-field" data-edit-field="uses" onblur="commitInlineEdit(this)">&mdash;</p>
+              </div>
+
+              <div id="dossier-extra-grid" class="dossier-extra-grid"></div>
+
+              <div class="dossier-actions-row">
+                <button id="board-drawer-btn" class="action-btn is-primary" type="button" onclick="openTimberBoardView()">
+                  Inspect 6&times;7 Timber Suitability Board
+                </button>
+                <span id="studio-save-toast" style="font-family:var(--font-label); font-size:0.7rem; color:var(--positive);"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Module / Timber Board Workspace (Tile 6 or Board Inspector) -->
+          <div id="module-detail-layout" class="module-detail-layout is-hidden">
+            <div id="module-content"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA LAYER: GROUNDED IN USER SOURCES
+    // =========================================================================
+
+    // 6x7 Comparative Suitability of Indian Timbers Exhibit Board
+    const TIMBER_BOARD_COLUMNS = [
+      { col: 1, items: [`Babul`, `Benteak`, `Bijasal`, `Bonsum`] },
+      { col: 2, items: [`Chir`, `Deodar`, `Dhaman`, `Fir & Spruce`, `Gurjun`] },
+      { col: 3, items: [`Haldu`, `Hopea`, `Irul`, `Jack`, `Jaman`, `Jarul`, `Kardhai`] },
+      { col: 4, items: [`Lal Khair`, `Laurel`, `Mango`, `Mesua`, `Mulberry`, `Mundani`, `Neem`] },
+      { col: 5, items: [`Padauk`, `Poon`, `Rosewood`, `Sal`, `Sandan`, `Satinwood`, `Siris`] },
+      { col: 6, items: [`Sissoo`, `Sundri`, `Teak`, `Toon`, `Walnut`, `White Cedar`] }
+    ];
+
+    const TIMBER_BOARD_DETAILS = {
+      'Babul': { refs: [`#09`, `#40`], note: `Heavy, dense wood; furniture, agricultural implements, tannin.` },
+      'Chir': { refs: [`#04`, `#25`], note: `Resinous softwood conifer; timber, fuelwood, high-quality resin (bampur).` },
+      'Deodar': { refs: [`#08`, `#15`, `#22`], note: `Durable reddish heartwood; termite-resistant construction & furniture.` },
+      'Dhaman': { refs: [`#28`], note: `Tough, elastic wood with strong fibrous inner bark; implements & buckets.` },
+      'Fir & Spruce': { refs: [`#11`, `#18`, `#27`], note: `Lightweight non-resinous conifers; packing cases, pulp, light timber.` },
+      'Mulberry': { refs: [`#23`], note: `Tough, elastic, flexible hardwood; agricultural implements & sericulture.` },
+      'Siris': { refs: [`#07`], note: `High-grade timber, fodder, agricultural implements.` },
+      'Sissoo': { refs: [`#34`], note: `Hard, heavy, durable dark heartwood; high-grade furniture & construction.` },
+      'Walnut': { refs: [`#24`, `#39`], note: `Fine-textured figured hardwood (G.I. tag); carving, rifle butts, cabinetry.` },
+      'Teak': { refs: [`Seed #10`], note: `Benchmark structural & marine timber referenced in SCTS Carpology collection.` }
+    };
+
+    // 40 Xylarium Wood Specimens (Forest_Specimen_Register-1.docx)
+    const XYLARIUM_DATA = [
+      { id: `x01`, num: `#01`, commonName: `Dhaie`, botanicalName: `Woodfordia fruticosa`, characteristics: `High calorific value; indicator species of monkey presence.`, uses: `Excellent firewood, fodder, fruit (consumed by monkeys).`, guild: `shrub`, boardKey: null },
+      { id: `x02`, num: `#02`, commonName: `Simbhal`, botanicalName: `Bombax ceiba`, characteristics: `Spines on trunk (adapted for water scarcity); lightweight wood.`, uses: `Plywood and paper industry, matchboxes, cotton from flowers, edible fruit.`, guild: `light-hardwood`, boardKey: null },
+      { id: `x03`, num: `#03`, commonName: `Killar`, botanicalName: `Yucca aloifolia`, characteristics: `Shiny wood; layered bark (hardwood).`, uses: `Baskets, agricultural implements, sofa frames.`, guild: `layered`, boardKey: null },
+      { id: `x04`, num: `#04`, commonName: `Chir`, botanicalName: `Pinus roxburghii`, characteristics: `Produces world's best high-quality resin (bampur).`, uses: `Leaves used for disinfectant spray and green tea; resin extraction, firewood, mashal (torches), timber, edible seeds.`, guild: `conifer-resin`, boardKey: `Chir` },
+      { id: `x05`, num: `#05`, commonName: `Barmi`, botanicalName: `Taxus baccata`, characteristics: `Smooth, thin bark (13 species found in J&K).`, uses: `Cancer treatment (Taxol — anti-cancer drug), small baskets, bark tea, leaf tea, edible fruits.`, guild: `conifer-yew`, boardKey: null },
+      { id: `x06`, num: `#06`, commonName: `Ber`, botanicalName: `Ziziphus jujuba`, characteristics: `Heavy, reddish wood; thick and rough bark.`, uses: `Edible fruit, good fodder, brushwood fencing.`, guild: `red-hardwood`, boardKey: null },
+      { id: `x07`, num: `#07`, commonName: `Siries`, botanicalName: `Albizia procera`, characteristics: `Smooth, thin, light grayish shiny bark.`, uses: `Fodder, agricultural implements, high-grade timber.`, guild: `gray-bark`, boardKey: `Siris` },
+      { id: `x08`, num: `#08`, commonName: `Deodar (Pole)`, botanicalName: `Cedrus deodara`, characteristics: `Dark grayish appearance; distinct thick summer and thin winter growth rings.`, uses: `Excellent, durable timber.`, guild: `deodar-pole`, boardKey: `Deodar` },
+      { id: `x09`, num: `#09`, commonName: `Babool / Kikar`, botanicalName: `Acacia nilotica`, characteristics: `Heavy, dense wood.`, uses: `Excellent for timber, furniture, fodder, agricultural implements.`, guild: `dense-dark`, boardKey: `Babul` },
+      { id: `x10`, num: `#10`, commonName: `Paper Birch / Bhojpatra`, botanicalName: `Betula utilis`, characteristics: `Thin, papery peeling bark (characteristic of birch).`, uses: `Agricultural implements, paper.`, guild: `birch-peel`, boardKey: null, driveSlots: [`#10 (slot 1).jpeg`, `#10 (slot 2).jpeg`], hasSourceImage1: true },
+      { id: `x11`, num: `#11`, commonName: `Spruce`, botanicalName: `Picea smithiana`, characteristics: `Lightweight wood, no pith, visible growth rings.`, uses: `Timber, soil binding.`, guild: `conifer-nopith`, boardKey: `Fir & Spruce` },
+      { id: `x12`, num: `#12`, commonName: `Jatoon (Olive)`, botanicalName: `Olea cuspidata`, characteristics: `Smooth bark, lightweight wood (specimen cut across stem).`, uses: `Olive oil extraction, edible fruit.`, guild: `olive-cross`, boardKey: null },
+      { id: `x13`, num: `#13`, commonName: `False Kikar / Robinia`, botanicalName: `Robinia pseudoacacia`, characteristics: `Fast-growing species; distinctive wave-like wood grain.`, uses: `Fodder, honeybee forage, soil binding.`, guild: `wavy-grain`, boardKey: null },
+      { id: `x14`, num: `#14`, commonName: `Maida Sak`, botanicalName: `Litsea chinensis`, characteristics: `Lightweight wood (fast-growing); distinct heartwood, broadleaved tree.`, uses: `Halwa prepared from bark; medicinal oil extracted from wood chips and leaves for joint pain.`, guild: `heartwood`, boardKey: null },
+      { id: `x15`, num: `#15`, commonName: `Deodar`, botanicalName: `Cedrus deodara`, characteristics: `Reddish, durable wood.`, uses: `Construction and furniture timber.`, guild: `deodar-red`, boardKey: `Deodar` },
+      { id: `x16`, num: `#16`, commonName: `Chikhri / Raja`, botanicalName: `Buxus wallichiana`, characteristics: `White shiny and slippery close-grained wood; smooth creamy-black bark.`, uses: `Tiles, hair combs, delicate and intricate handworks.`, guild: `boxwood-white`, boardKey: null },
+      { id: `x17`, num: `#17`, commonName: `Safeda`, botanicalName: `Eucalyptus glabra`, characteristics: `Brown smooth bark, heavy wood, fast-growing tree.`, uses: `Essential oil from leaves, cold medicine, plywood and shuttering.`, guild: `smooth-brown`, boardKey: null },
+      { id: `x18`, num: `#18`, commonName: `Spruce`, botanicalName: `Picea smithiana`, characteristics: `Lightweight wood, scaly bark, no pith (note: resembles Pinus).`, uses: `Timber.`, guild: `conifer-nopith`, boardKey: `Fir & Spruce` },
+      { id: `x19`, num: `#19`, commonName: `Jatoon / Kau`, botanicalName: `Olea cuspidata`, characteristics: `Creamy smooth wood; wild growing species.`, uses: `Olive oil extraction.`, guild: `olive-creamy`, boardKey: null },
+      { id: `x20`, num: `#20`, commonName: `Chinar`, botanicalName: `Platanus orientalis`, characteristics: `Iconic heritage tree of Jammu & Kashmir.`, uses: `Ornamental shade tree, fodder, furniture, roadside avenue tree.`, guild: `chinar`, boardKey: null },
+      { id: `x21`, num: `#21`, commonName: `Kail`, botanicalName: `Pinus wallichiana`, characteristics: `Thick scaly bark, no pith; contains resin remnants.`, uses: `Oleoresin extraction (2nd class resin).`, guild: `conifer-resin`, boardKey: null },
+      { id: `x22`, num: `#22`, commonName: `Deodar`, botanicalName: `Cedrus deodara`, characteristics: `Naturally resistant to cracks and termites.`, uses: `Furniture, cedar oil, soap manufacturing.`, guild: `deodar-red`, boardKey: `Deodar` },
+      { id: `x23`, num: `#23`, commonName: `Tut (Mulberry)`, botanicalName: `Morus alba`, characteristics: `Tough, elastic, and flexible hardwood.`, uses: `Agricultural implements, fodder, silk production (sericulture).`, guild: `elastic`, boardKey: `Mulberry` },
+      { id: `x24`, num: `#24`, commonName: `Walnut`, botanicalName: `Juglans regia`, characteristics: `Unique fingerprint-like wood grain pattern; protected under Geographical Indication (G.I.) tag.`, uses: `Rifle butts, Kashmir wood carving, fine furniture.`, guild: `walnut-gi`, boardKey: `Walnut` },
+      { id: `x25`, num: `#25`, commonName: `Chir`, botanicalName: `Pinus roxburghii`, characteristics: `Resinous softwood conifer.`, uses: `Timber, fuelwood.`, guild: `conifer-resin`, boardKey: `Chir` },
+      { id: `x26`, num: `#26`, commonName: `Kail`, botanicalName: `Pinus wallichiana`, characteristics: `Moderately hard, resinous conifer wood.`, uses: `Construction timber, furniture, packing cases, fuelwood, oleoresin (2nd class resin).`, guild: `conifer-resin`, boardKey: null },
+      { id: `x27`, num: `#27`, commonName: `Fir`, botanicalName: `Abies pindrow`, characteristics: `Light-colored, lightweight non-resinous timber.`, uses: `Light timber, packing cases, paper pulp, construction and joinery, firewood.`, guild: `light-conifer`, boardKey: `Fir & Spruce` },
+      { id: `x28`, num: `#28`, commonName: `Dhaman`, botanicalName: `Grewia optiva / Grewia asiatica`, characteristics: `Strong fibrous inner bark and tough, elastic wood.`, uses: `Fibre, fodder, medicinal blood clotting, firewood, agricultural implements, buckets.`, guild: `elastic`, boardKey: `Dhaman` },
+      { id: `x29`, num: `#29`, commonName: `Willow`, botanicalName: `Salix alba`, characteristics: `Lightweight, shock-resistant, straight-grained white wood.`, uses: `Handicrafts, cricket bats, fodder.`, guild: `boxwood-white`, boardKey: null },
+      { id: `x30`, num: `#30`, commonName: `Hazelnut (HC Nut)`, botanicalName: `Corylus jacquemontii`, characteristics: `Deciduous nut-bearing temperate tree.`, uses: `Fodder, edible nuts, timber.`, guild: `heartwood`, boardKey: null },
+      { id: `x31`, num: `#31`, commonName: `Saintha`, botanicalName: `Dodonaea viscosa`, characteristics: `Hardy evergreen shrub with strong root system.`, uses: `Firewood, soil binding, fruit shell crafts.`, guild: `shrub`, boardKey: null },
+      { id: `x32`, num: `#32`, commonName: `Bael Patri`, botanicalName: `Aegle marmelos`, characteristics: `Thorny deciduous tree with hard-shelled aromatic fruit.`, uses: `Fodder, fuel, edible and medicinal fruit.`, guild: `light-hardwood`, boardKey: null },
+      { id: `x33`, num: `#33`, commonName: `Timru`, botanicalName: `Zanthoxylum armatum`, characteristics: `Aromatic, prickly shrub/small tree with strong root system.`, uses: `Chutney, soil binder, fodder, dhatun (tooth-cleaning twigs), leaf food, juice, medicinal value.`, guild: `shrub`, boardKey: null },
+      { id: `x34`, num: `#34`, commonName: `Tali / Shisham`, botanicalName: `Dalbergia sissoo`, characteristics: `Hard, heavy, durable dark heartwood.`, uses: `High-grade furniture timber, construction, agricultural implements, fuelwood, fodder, soil binder.`, guild: `dense-dark`, boardKey: `Sissoo` },
+      { id: `x35`, num: `#35`, commonName: `Kail`, botanicalName: `Pinus wallichiana`, characteristics: `Straight-grained, resinous softwood conifer.`, uses: `Construction timber, furniture, packing cases, fuelwood, oleoresin (2nd class resin).`, guild: `conifer-resin`, boardKey: null },
+      { id: `x36`, num: `#36`, commonName: `Anardana`, botanicalName: `Punica granatum`, characteristics: `Indicator species of underground water presence.`, uses: `Edible seeds/fruit, natural dye, fodder, soil binder.`, guild: `red-hardwood`, boardKey: null },
+      { id: `x37`, num: `#37`, commonName: `Karangal / Amaltas (Zakam)`, botanicalName: `Cassia fistula`, characteristics: `Produces bright yellow flowers and long cylindrical pods.`, uses: `Pods used for medicinal purposes; ornamental flowering tree.`, guild: `heartwood`, boardKey: null },
+      { id: `x38`, num: `#38`, commonName: `Drank (Drek / Bakain)`, botanicalName: `Melia azedarach`, characteristics: `Fast-growing deciduous tree with bioactive insect-repellent compounds.`, uses: `Fodder, timber, agricultural implements, fuelwood, medicinal and insecticidal uses.`, guild: `red-hardwood`, boardKey: null },
+      { id: `x39`, num: `#39`, commonName: `Walnut`, botanicalName: `Juglans regia`, characteristics: `Fine-textured, dark-figured durable hardwood.`, uses: `Woodworking, carving, and furniture timber.`, guild: `walnut-gi`, boardKey: `Walnut` },
+      { id: `x40`, num: `#40`, commonName: `Kikar`, botanicalName: `Vachellia nilotica`, characteristics: `Heavy, hard, dense wood; tannin-rich bark.`, uses: `Heavy timber, furniture, agricultural implements, fodder (pods and leaves), tannin extraction, fuelwood.`, guild: `dense-dark`, boardKey: `Babul` }
+    ];
+
+    // Uploaded photos are paired in their original chronological order. These are visual matches, not verified taxonomic identifications.
+    const UPLOADED_PHOTO_PAIRS = {
+      x01: [`images/wood-01-slot-1.jpg`, `images/wood-01-slot-2.jpg`],
+      x02: [`images/wood-02-slot-1.jpg`, `images/wood-02-slot-2.jpg`],
+      x03: [`images/wood-03-slot-1.jpg`, `images/wood-03-slot-2.jpg`],
+      x04: [`images/wood-04-slot-1.jpg`, `images/wood-04-slot-2.jpg`],
+      x05: [`images/wood-05-slot-1.jpg`, `images/wood-05-slot-2.jpg`],
+      x06: [`images/wood-06-slot-1.jpg`, `images/wood-06-slot-2.jpg`],
+      x07: [`images/wood-07-slot-1.jpg`, `images/wood-07-slot-2.jpg`],
+      x08: [`images/wood-08-slot-1.jpg`, `images/wood-08-slot-2.jpg`],
+      x09: [`images/wood-09-slot-1.jpg`, `images/wood-09-slot-2.jpg`],
+      x10: [`images/wood-10-slot-1.jpg`, `images/wood-10-slot-2.jpg`],
+      x11: [`images/wood-11-slot-1.jpg`, `images/wood-11-slot-2.jpg`],
+      x12: [`images/wood-12-slot-1.jpg`, `images/wood-12-slot-2.jpg`],
+      x13: [`images/wood-13-slot-1.jpg`, `images/wood-13-slot-2.jpg`],
+      x14: [`images/wood-14-slot-1.jpg`, `images/wood-14-slot-2.jpg`],
+      x15: [`images/wood-15-slot-1.jpg`, `images/wood-15-slot-2.jpg`],
+      x16: [`images/wood-16-slot-1.jpg`, `images/wood-16-slot-2.jpg`],
+      x17: [`images/wood-17-slot-1.jpg`, `images/wood-17-slot-2.jpg`],
+      x18: [`images/wood-18-slot-1.jpg`, `images/wood-18-slot-2.jpg`],
+      x19: [`images/wood-19-slot-1.jpg`, `images/wood-19-slot-2.jpg`],
+      x20: [`images/wood-20-slot-1.jpg`, `images/wood-20-slot-2.jpg`],
+      x21: [`images/wood-21-slot-1.jpg`, `images/wood-21-slot-2.jpg`],
+      x22: [`images/wood-22-slot-1.jpg`, `images/wood-22-slot-2.jpg`],
+      x23: [`images/wood-23-slot-1.jpg`, `images/wood-23-slot-2.jpg`],
+      x24: [`images/wood-24-slot-1.jpg`, `images/wood-24-slot-2.jpg`],
+      x25: [`images/wood-25-slot-1.jpg`, `images/wood-25-slot-2.jpg`],
+      x26: [`images/wood-26-slot-1.jpg`, `images/wood-26-slot-2.jpg`],
+      x27: [`images/wood-27-slot-1.jpg`, `images/wood-27-slot-2.jpg`],
+      x28: [`images/wood-28-slot-1.jpg`, `images/wood-28-slot-2.jpg`],
+      x29: [`images/wood-29-slot-1.jpg`, `images/wood-29-slot-2.jpg`],
+      x30: [`images/wood-30-slot-1.jpg`, `images/wood-30-slot-2.jpg`],
+      x31: [`images/wood-31-slot-1.jpg`, `images/wood-31-slot-2.jpg`],
+      s01: [`images/seed-01-slot-1.jpg`, `images/seed-01-slot-2.jpg`],
+      s02: [`images/seed-02-slot-1.jpg`, `images/seed-02-slot-2.jpg`],
+      s03: [`images/seed-03-slot-1.jpg`, `images/seed-03-slot-2.jpg`],
+    };
+
+    // 38 Carpology Seed Species (Seed_Specimen_Museum_Register_50_Species.docx • Accession Year 2026)
+    const CARPOLOGY_DATA = [
+      { id: `s01`, num: `01`, commonName: `Deodar`, botanicalName: `Cedrus deodara`, localName: `Diar / Devdar`, characteristics: `Winged triangular conifer seed borne in upright barrel-shaped cones; SCTS Accession 2026.`, uses: `High-altitude reforestation nurseries, durable timber propagation, cedar oil research.`, form: `winged-cone` },
+      { id: `s02`, num: `02`, commonName: `Wild Rose`, botanicalName: `Rosa webbiana`, localName: `Sia (in Ladakh)`, characteristics: `Bright red-orange ovoid rose hips enclosing hairy achenes adapted to arid cold-desert slopes.`, uses: `Cold-desert soil stabilization, vitamin-rich fruit forage, hedgerow conservation.`, form: `hip-berry` },
+      { id: `s03`, num: `03`, commonName: `Kail`, botanicalName: `Pinus wallichiana`, localName: ``, characteristics: `Elongated winged seed from pendulous cylindrical blue-pine cones (15–30 cm).`, uses: `Temperate afforestation, timber stock, oleoresin forestry plots.`, form: `winged-cone` },
+      { id: `s04`, num: `04`, commonName: `Fir`, botanicalName: `Abies pindrow`, localName: ``, characteristics: `Purplish-brown winged seed shed on cone disintegration at sub-alpine elevations.`, uses: `Nursery raising for high-elevation watershed protection and light timber stands.`, form: `winged-cone` },
+      { id: `s05`, num: `05`, commonName: `Chir`, botanicalName: `Pinus roxburghii`, localName: ``, characteristics: `Large winged pine nut housed inside woody, persistent serotinous cone scales.`, uses: `Siwalik slope afforestation, resin-bearing timber stands, edible seeds.`, form: `winged-cone` },
+      { id: `s06`, num: `06`, commonName: `Horse chestnut`, botanicalName: `Aesculus indica`, localName: ``, characteristics: `Large glossy brown sub-globose seed inside a smooth leathery 3-valved capsule.`, uses: `Temperate broadleaf regeneration, shade tree propagation, starch and fodder study.`, form: `nut-capsule` },
+      { id: `s07`, num: `07`, commonName: `Karkara shringi`, botanicalName: `Pistacia integerrima`, localName: ``, characteristics: `Small wrinkled drupe alongside characteristic horn-shaped leaf galls.`, uses: `Traditional medicinal gall collection (Karkatashringi), rocky slope binder.`, form: `drupe` },
+      { id: `s08`, num: `08`, commonName: `Ratanjot`, botanicalName: `Arnebia euchroma`, localName: ``, characteristics: `Ovoid nutlets from alpine perennial herb; root yields deep purplish-red shikonin pigment.`, uses: `High-altitude medicinal plant germplasm conservation, natural dye study.`, form: `herb-achene` },
+      { id: `s09`, num: `09`, commonName: `Ashwagandha`, botanicalName: `Withania somnifera`, localName: ``, characteristics: `Small yellowish reniform seeds enclosed in an orange-red berry inside a papery calyx.`, uses: `Medicinal cultivation training, dryland agroforestry.`, form: `herb-achene` },
+      { id: `s10`, num: `10`, commonName: `Teak`, botanicalName: `Tectona grandis`, localName: ``, characteristics: `Hard 4-celled bony endocarp surrounded by felty spongy mesocarp inside inflated calyx.`, uses: `Benchmark timber germplasm reference, pre-sowing dormancy weathering study.`, form: `drupe` },
+      { id: `s11`, num: `11`, commonName: `Chilgoza`, botanicalName: `Pinus gerardiana`, localName: ``, characteristics: `Large, wingless cylindrical edible pine nut with thin brittle brown testa.`, uses: `High-value NTFP pine nut germplasm, dry inner-Himalayan soil conservation.`, form: `nut-capsule` },
+      { id: `s12`, num: `12`, commonName: `Khair`, botanicalName: `Acacia catechu`, localName: ``, characteristics: `Flat dark-brown orbicular seeds inside thin straight dehiscent pods.`, uses: `Katha/cutch forestry, degraded Siwalik ravine reclamation, fuelwood.`, form: `pod` },
+      { id: `s13`, num: `13`, commonName: `Jatropa`, botanicalName: `Jatropa curus`, localName: ``, characteristics: `Black oval oil-rich seeds borne in three-lobed trilocular capsules.`, uses: `Bio-energy oilseed trials, wasteland boundary hedging.`, form: `nut-capsule` },
+      { id: `s14`, num: `14`, commonName: `Kachnar`, botanicalName: `Bauhina variegata`, localName: ``, characteristics: `Flat brown compressed seeds inside long strap-shaped woody pods.`, uses: `Fodder, edible flower buds, avenue and farm-forestry plantations.`, form: `pod` },
+      { id: `s15`, num: `15`, commonName: `Guava / Amrood`, botanicalName: `Psidium guajava`, localName: ``, characteristics: `Numerous hard yellowish-cream reniform seeds embedded in fruit pulp.`, uses: `Horticultural and agroforestry germplasm demonstration.`, form: `drupe` },
+      { id: `s16`, num: `16`, commonName: `Mulangand`, botanicalName: `Rheum emodi`, localName: ``, characteristics: `Three-winged triangular achenes (Himalayan rhubarb) adapted for wind dispersal.`, uses: `Alpine medicinal herb conservation, rootstock nursery propagation.`, form: `winged-cone` },
+      { id: `s17`, num: `17`, commonName: `Behara`, botanicalName: `Terminalia bellirica`, localName: ``, characteristics: `Sub-globose velvety gray five-ridged drupe containing a single hard stony nut.`, uses: `Triphala NTFP resource, deciduous forest enrichment.`, form: `drupe` },
+      { id: `s18`, num: `18`, commonName: `Mulethi`, botanicalName: `Glycyrrhiza glabra`, localName: ``, characteristics: `Small olive-brown kidney-shaped seeds inside flattened glandular pods.`, uses: `Medicinal sweet-root cultivation, soil-enriching legume study.`, form: `pod` },
+      { id: `s19`, num: `19`, commonName: `Kuth`, botanicalName: `Saussurea costus`, localName: ``, characteristics: `Curved, compressed achenes crowned with feathery pappus bristles.`, uses: `Endangered Himalayan medicinal species conservation and nursery germination.`, form: `herb-achene` },
+      { id: `s20`, num: `20`, commonName: `Bojpatra`, botanicalName: `Betula utilis`, localName: ``, characteristics: `Minute winged nutlets shed from slender sub-alpine catkins.`, uses: `Treeline ecology specimen; cross-referenced with Xylarium #10.`, form: `winged-cone` },
+      { id: `s21`, num: `21`, commonName: `Bamboo`, botanicalName: `Dendrocalamus strictus`, localName: ``, characteristics: `Wheat-grain-like caryopsis produced during gregarious flowering cycles.`, uses: `Gully plugging, check-dam reinforcement, rural craft and pulpwood.`, form: `herb-achene` },
+      { id: `s22`, num: `22`, commonName: `Timbru`, botanicalName: `Zanthoxylum armatum`, localName: ``, characteristics: `Shining black globose seeds inside aromatic punctate reddish follicles.`, uses: `Soil binder, medicinal & spice NTFP; cross-referenced with Xylarium #33.`, form: `drupe` },
+      { id: `s23`, num: `23`, commonName: `Banj`, botanicalName: `Quercus leucotrichophora`, localName: ``, characteristics: `Ovoid brown acorn seated inside a scaly cupule; recalcitrant seed requiring fresh sowing.`, uses: `Moisture-retaining Himalayan oak forests, leaf fodder, watershed recharge.`, form: `nut-capsule` },
+      { id: `s24`, num: `24`, commonName: `Kikar`, botanicalName: `Acacia nilotica`, localName: ``, characteristics: `Dark brown smooth seeds inside constricted necklace-like moniliform pods.`, uses: `Arid and ravine soil conservation, tannin, fodder; linked to Xylarium #09/#40.`, form: `pod` },
+      { id: `s25`, num: `25`, commonName: `Gucchhi`, botanicalName: `Morchella esculenta`, localName: ``, characteristics: `Dried honeycomb-pitted ascocarp (true morel) representing spore-bearing NTFP germplasm.`, uses: `High-value Himalayan non-timber forest produce (NTFP) and conifer floor ecology.`, form: `morel` },
+      { id: `s26`, num: `26`, commonName: `Harad`, botanicalName: `Terminalia chebula`, localName: ``, characteristics: `Ellipsoid five-ribbed yellowish-brown drupe with thick hard endocarp.`, uses: `Medicinal fruit NTFP, tannin source, sub-tropical forest nursery.`, form: `drupe` },
+      { id: `s27`, num: `27`, commonName: `Anardana`, botanicalName: `Punica granatum`, localName: ``, characteristics: `Angular seeds encased in translucent crimson fleshy arils.`, uses: `Wild pomegranate condiment (Anardana), underground water indicator; linked to Xylarium #36.`, form: `hip-berry` },
+      { id: `s28`, num: `28`, commonName: `Arjuna`, botanicalName: `Terminalia arjuna`, localName: ``, characteristics: `Woody 5-winged indehiscent fibrous drupe adapted for water-borne riparian dispersal.`, uses: `Riparian streambank stabilization, medicinal bark forestry.`, form: `winged-cone` },
+      { id: `s29`, num: `29`, commonName: `Darak`, botanicalName: `Melia azedarach`, localName: ``, characteristics: `Hard fluted 5-celled bony stone inside a yellow-amber drupe.`, uses: `Fast-growing farm forestry, insect-repellent compounds; linked to Xylarium #38.`, form: `drupe` },
+      { id: `s30`, num: `30`, commonName: `Dhaman`, botanicalName: `Grewia optiva`, localName: ``, characteristics: `Lobed 2–4 pyrene stony drupe from temperate-subtropical agroforestry tree.`, uses: `Winter fodder, fibre, agricultural wood; linked to Xylarium #28.`, form: `drupe` },
+      { id: `s31`, num: `31`, commonName: `Reetha`, botanicalName: `Sapindus mukorossi`, localName: ``, characteristics: `Smooth jet-black globose seed inside translucent saponin-rich golden pericarp.`, uses: `Natural soapnut NTFP, watershed tree plantations.`, form: `nut-capsule` },
+      { id: `s32`, num: `32`, commonName: `Nagchatri`, botanicalName: `Trillium govanianum`, localName: ``, characteristics: `Globose crimson-purple berry and knotted rhizome from high-altitude temperate forest floor.`, uses: `Protected Himalayan medicinal germplasm conservation.`, form: `hip-berry` },
+      { id: `s33`, num: `33`, commonName: `Cypress`, botanicalName: `Cupressus semepervirens`, localName: ``, characteristics: `Small flattened narrow-winged seeds tucked beneath peltate polygonal cone scales.`, uses: `Windbreak planting, ornamental avenue and soil-retention forestry.`, form: `winged-cone` },
+      { id: `s34`, num: `34`, commonName: `Russian olive`, botanicalName: `Eleagnus angustifolia`, localName: `Sarsing (in Ladakh)`, characteristics: `Silvery-scaled ovoid drupe with longitudinally grooved stony endocarp.`, uses: `Cold-desert nitrogen-fixing shelterbelts, streambank stabilization in Ladakh.`, form: `drupe` },
+      { id: `s35`, num: `35`, commonName: `Ber`, botanicalName: `Ziziphus jujube`, localName: ``, characteristics: `Hard tuberculate bony stone enclosing 1–2 flattened seeds.`, uses: `Drought-hardy fodder, brushwood fencing; linked to Xylarium #06.`, form: `drupe` },
+      { id: `s36`, num: `36`, commonName: `Amla`, botanicalName: `Phyllanthus emblica`, localName: ``, characteristics: `Hexagonal woody 3-celled endocarp splitting into six trigonous seeds on drying.`, uses: `Vitamin-C rich NTFP fruit, dry deciduous forest enrichment.`, form: `nut-capsule` },
+      { id: `s37`, num: `37`, commonName: `Phulai`, botanicalName: `Acacia modesta`, localName: ``, characteristics: `Flat roundish glossy brown seeds inside thin flat straight pods.`, uses: `Kandi belt soil conservation, gum extraction, bee forage, dhatun.`, form: `pod` },
+      { id: `s38`, num: `38`, commonName: `Gulmohar`, botanicalName: `Delonix regia`, localName: ``, characteristics: `Elongated mottled brown cylindrical seeds inside massive 40–60 cm woody pods.`, uses: `Avenue shade tree propagation, campus nursery demonstration.`, form: `pod` }
+    ];
+
+    // 8 Petrology • Watershed Specimens (SCTS Soil & Water Conservation Teaching Set)
+    const PETROLOGY_DATA = [
+      { id: `p01`, num: `R-01`, commonName: `Siwalik Sandstone`, botanicalName: `Sedimentary • Lower–Middle Siwalik`, characteristics: `Medium-to-coarse grained micaceous sandstone; friable cementation prone to sheet & rill erosion.`, uses: `Field identification of Kandi belt erodible strata; dictates check-dam apron sizing.`, rockType: `sedimentary` },
+      { id: `p02`, num: `R-02`, commonName: `Boulder Conglomerate`, botanicalName: `Sedimentary • Upper Siwalik`, characteristics: `Rounded quartzite and sandstone clasts bound in sandy-calcareous matrix; high permeability.`, uses: `Watershed recharge zone mapping and landslide susceptibility assessment.`, rockType: `conglomerate` },
+      { id: `p03`, num: `R-03`, commonName: `Murree Red Shale`, botanicalName: `Argillaceous • Outer Himalaya`, characteristics: `Fine-grained laminated reddish-purple mudstone/shale; swells and slakes rapidly when saturated.`, uses: `Training trainees on retaining wall weep-holes and bio-engineering slope drainage.`, rockType: `shale` },
+      { id: `p04`, num: `R-04`, commonName: `Jammu Dolomitic Limestone`, botanicalName: `Carbonate • Sirban / Great Limestone`, characteristics: `Hard bluish-gray fractured carbonate rock; reacts weakly with cold dilute HCl, forms karstic springs.`, uses: `Durable stone pitching for gabion spurs, drop structures, and spring-shed recharge studies.`, rockType: `carbonate` },
+      { id: `p05`, num: `R-05`, commonName: `Himalayan Quartzite`, botanicalName: `Metamorphic • Lesser Himalaya`, characteristics: `Interlocking recrystallized quartz grains; extremely high compressive strength and abrasion resistance.`, uses: `Preferred aggregate for masonry check-dams, spillways, and forest road metalling.`, rockType: `metamorphic` },
+      { id: `p06`, num: `R-06`, commonName: `Foliated Phyllite & Schist`, botanicalName: `Metamorphic • Salkhala / Ramban Zone`, characteristics: `Silky mica cleavage planes parallel to slope dip; susceptible to planar slip failure under monsoon runoff.`, uses: `Road-cut stabilization with vegetative brush layering and catch-water drains.`, rockType: `schist` },
+      { id: `p07`, num: `R-07`, commonName: `Ranbir Alluvial Loam Core`, botanicalName: `Quaternary • Jammu Plains (Miran Sahib)`, characteristics: `Deep stratified silt-loam and fine sand profile from Ravi-Tawi interfluve; moderate infiltration.`, uses: `Campus nursery soil bed preparation and contour bunding demonstrations.`, rockType: `alluvial` },
+      { id: `p08`, num: `R-08`, commonName: `Granite Gneiss`, botanicalName: `Igneous-Metamorphic • Central Crystalline`, characteristics: `Coarse quartz-feldspar-biotite banding; weathers slowly into coarse sandy skeletal mountain soils.`, uses: `High-altitude catchment stability benchmark and stone-wall terracing.`, rockType: `gneiss` }
+    ];
+
+    // 10 Botany • Pressed Flora Herbarium Sheets (SCTS Herbaria Preparation Teaching Set)
+    const BOTANY_DATA = [
+      { id: `b01`, num: `H-01`, commonName: `Chinar Leaf Sheet`, botanicalName: `Platanus orientalis`, characteristics: `Pressed 5-to-7 lobed palmate leaf with broad stipular base and prominent palmate venation.`, uses: `Iconic J&K heritage avenue tree reference; herbaria mounting benchmark (Xylarium #20).`, leafStyle: `palmate` },
+      { id: `b02`, num: `H-02`, commonName: `Barmi Foliage Twig`, botanicalName: `Taxus baccata`, characteristics: `Two-ranked dark green linear needles with pale yellowish-green undersides and short petiole.`, uses: `Taxol medicinal source identification and J&K conifer differentiation (Xylarium #05).`, leafStyle: `yew` },
+      { id: `b03`, num: `H-03`, commonName: `Bhojpatra Leaf & Bark`, botanicalName: `Betula utilis`, characteristics: `Ovate doubly-serrate acuminate leaf paired with translucent papery white-pink periderm sample.`, uses: `Sub-alpine treeline herbarium voucher; linked to Xylarium #10 & Carpology #20.`, leafStyle: `ovate` },
+      { id: `b04`, num: `H-04`, commonName: `Timru Compound Frond`, botanicalName: `Zanthoxylum armatum`, characteristics: `Imparipinnate leaf with winged rachis, opposite lanceolate leaflets, and paired stipular spines.`, uses: `Field identification of aromatic soil-binding shrub (Xylarium #33 & Carpology #22).`, leafStyle: `pinnate` },
+      { id: `b05`, num: `H-05`, commonName: `Kuth Basal Specimen`, botanicalName: `Saussurea costus`, characteristics: `Large lyrate-pinnatifid basal leaf with winged petiole and purple-black globose capitulum.`, uses: `Endangered Himalayan medicinal flora recognition (Carpology #19).`, leafStyle: `lyrate` },
+      { id: `b06`, num: `H-06`, commonName: `Nagchatri Whorl`, botanicalName: `Trillium govanianum`, characteristics: `Characteristic whorl of three ovate acute leaves below a solitary terminal three-merous flower.`, uses: `Forest-floor medicinal plant survey training (Carpology #32).`, leafStyle: `trillium` },
+      { id: `b07`, num: `H-07`, commonName: `Ratanjot Flowering Stem`, botanicalName: `Arnebia euchroma`, characteristics: `Hispid linear-lanceolate leaves topped by a dense terminal scorpioid cyme of tubular flowers.`, uses: `Alpine cold-desert ethnobotanical voucher (Carpology #08).`, leafStyle: `linear` },
+      { id: `b08`, num: `H-08`, commonName: `Amaltas Raceme`, botanicalName: `Cassia fistula`, characteristics: `Paripinnate compound leaf with 4–8 pairs of large ovate leaflets and pendulous golden raceme.`, uses: `Sub-tropical deciduous phenology & medicinal pod study (Xylarium #37).`, leafStyle: `pinnate` },
+      { id: `b09`, num: `H-09`, commonName: `Wild Rose Twig`, botanicalName: `Rosa webbiana`, characteristics: `Slender prickly stem bearing small 5–9 foliolate leaves and solitary pink-petalled flower.`, uses: `Ladakh cold-desert shrub taxonomy (Carpology #02).`, leafStyle: `pinnate` },
+      { id: `b10`, num: `H-10`, commonName: `Chir Needle Fascicle`, botanicalName: `Pinus roxburghii`, characteristics: `Long 20–30 cm bright green needles arranged strictly in bundles (fascicles) of three.`, uses: `Conifer key identification: 3-needle Chir vs. 5-needle Kail (Xylarium #04, #21).`, leafStyle: `fascicle` }
+    ];
+
+    // 6 Tree Ring • Paleoclimate Lab Specimens (Dendrochronology)
+    const TREERING_DATA = [
+      { id: `t01`, num: `D-01`, commonName: `Deodar Pole Chronology (#08)`, botanicalName: `Cedrus deodara`, characteristics: `Dark grayish stem disc with distinct thick summer earlywood and thin dark winter latewood growth rings.`, uses: `Primary Western Himalayan drought & monsoon reconstruction species; 84-year benchmark core.`, rings: 22, meanWidth: `2.45 mm`, ratio: `3.4 : 1`, pith: `Present (Central)` },
+      { id: `t02`, num: `D-02`, commonName: `Himalayan Spruce Disc (#11)`, botanicalName: `Picea smithiana`, characteristics: `Lightweight creamy wood with no visible pith and crisp annual growth rings sensitive to spring temperature.`, uses: `Sub-alpine paleotemperature cross-dating and increment borer calibration.`, rings: 19, meanWidth: `1.85 mm`, ratio: `2.8 : 1`, pith: `Absent (Specimen #11)` },
+      { id: `t03`, num: `D-03`, commonName: `Blue Pine / Kail Core (#21)`, botanicalName: `Pinus wallichiana`, characteristics: `Thick scaly bark, no pith, resinous latewood canals marking post-1990s moisture anomalies.`, uses: `Cross-dating resin-tapped stands and evaluating increment suppression.`, rings: 17, meanWidth: `2.90 mm`, ratio: `2.5 : 1`, pith: `Absent (Specimen #21)` },
+      { id: `t04`, num: `D-04`, commonName: `Chir Pine Ring Series (#04)`, botanicalName: `Pinus roxburghii`, characteristics: `Wide earlywood bands with dense resinous latewood; occasional fire-scar pointer rings.`, uses: `Siwalik fire-history dating and resin-tapping sustainability assessment.`, rings: 15, meanWidth: `3.30 mm`, ratio: `2.2 : 1`, pith: `Present` },
+      { id: `t05`, num: `D-05`, commonName: `Silver Fir Sub-Alpine (#27)`, botanicalName: `Abies pindrow`, characteristics: `Light-colored non-resinous rings with gradual earlywood-to-latewood transition.`, uses: `High-altitude snowpack duration correlation and timber rotation study.`, rings: 20, meanWidth: `1.62 mm`, ratio: `3.1 : 1`, pith: `Present` },
+      { id: `t06`, num: `D-06`, commonName: `Chinar Avenue Ring Core (#20)`, botanicalName: `Platanus orientalis`, characteristics: `Diffuse-porous broadleaf rings with prominent broad medullary rays and annual ring boundaries.`, uses: `Heritage tree age estimation and urban avenue moisture stress indexing.`, rings: 16, meanWidth: `3.75 mm`, ratio: `4.0 : 1`, pith: `Present` }
+    ];
+
+    // 4 J&K Forestry Interactive Modules (Tile 6)
+    const FORESTRY_MODULES = [
+      { id: `m01`, num: `MOD 1`, commonName: `SCTS Miran Sahib History (1961)`, botanicalName: `J&K Forest Department Training Record`, characteristics: `Established in 1961 at Miran Sahib, Jammu; Forester entry-level training since 1992; 5,777 trained till Sep 2021.`, uses: `Institutional legacy, campus blocks A–G, administration under PCCF J&K, and training achievements.` },
+      { id: `m02`, num: `MOD 2`, commonName: `Altitudinal Zonation of J&K`, botanicalName: `Sub-Tropical to Alpine Ecological Transect`, characteristics: `Four major elevation belts (300m–4,200m+) hosting all register tree, shrub, and medicinal species.`, uses: `Interactive zone explorer linking altitude bands directly to SCTS Xylarium and Carpology specimens.` },
+      { id: `m03`, num: `MOD 3`, commonName: `Silvicultural Systems & Watershed`, botanicalName: `Management & Soil Conservation Practices`, characteristics: `Shelterwood, Selection, Coppice, and Bio-engineering soil-binding prescriptions.`, uses: `Field guidance for Foresters, Forest Guards, and Soil Conservation trainees.` },
+      { id: `m04`, num: `MOD 4`, commonName: `Comparative Timber Suitability Board`, botanicalName: `6 Columns × 7 Rows Museum Exhibit Grid`, characteristics: `Official exhibit board mapping 36 Indian commercial timbers across 6 columns.`, uses: `Interactive lookup linking board coordinates directly to SCTS Xylarium blocks.` }
+    ];
+
+    const COLLECTIONS = [
+      {
+        id: `xylarium`,
+        order: 1,
+        title: `Xylarium • Timber Blocks`,
+        shortTitle: `Xylarium`,
+        subtitle: `Wood Samples Collection`,
+        badge: `Tile 01`,
+        footerNote: `40 Register Blocks + 6×7 Exhibit Board`,
+        highlight: true,
+        items: XYLARIUM_DATA
+      },
+      {
+        id: `carpology`,
+        order: 2,
+        title: `Carpology • Germplasm`,
+        shortTitle: `Carpology`,
+        subtitle: `Seed Samples Collection (Accession 2026)`,
+        badge: `Tile 02`,
+        footerNote: `38 Catalogued Species • Deodar to Gulmohar`,
+        highlight: false,
+        items: CARPOLOGY_DATA
+      },
+      {
+        id: `petrology`,
+        order: 3,
+        title: `Petrology • Watershed`,
+        shortTitle: `Petrology`,
+        subtitle: `Rock Samples Collection`,
+        badge: `Tile 03`,
+        footerNote: `8 Siwalik & Himalayan Watershed Strata`,
+        highlight: false,
+        items: PETROLOGY_DATA
+      },
+      {
+        id: `botany`,
+        order: 4,
+        title: `Botany • Pressed Flora`,
+        shortTitle: `Botany`,
+        subtitle: `Herbarium Collection`,
+        badge: `Tile 04`,
+        footerNote: `10 Mounted Herbarium Vouchers`,
+        highlight: false,
+        items: BOTANY_DATA
+      },
+      {
+        id: `treering`,
+        order: 5,
+        title: `Tree ring • Paleoclimate lab`,
+        shortTitle: `Tree Ring Lab`,
+        subtitle: `Dendrochronology`,
+        badge: `Tile 05`,
+        footerNote: `6 Increment Cores & Ring-Width Series`,
+        highlight: false,
+        items: TREERING_DATA
+      },
+      {
+        id: `forestry`,
+        order: 6,
+        title: `J&K forestry Interactive Modules`,
+        shortTitle: `J&K Forestry`,
+        subtitle: `SCTS History (1961), Zonation, Silviculture & Board`,
+        badge: `Tile 06`,
+        footerNote: `4 Interactive Curricular Modules`,
+        highlight: false,
+        items: FORESTRY_MODULES
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      theme: `day`,
+      studioEdit: false,
+      activeCollectionId: null, // null = 6-tile overview
+      activeSpecimenId: null,
+      carouselSlot: 0, // 0 = Slot 1, 1 = Slot 2
+      zoom: 1.0,
+      panX: 0,
+      panY: 0,
+      isPanning: false,
+      panStartX: 0,
+      panStartY: 0,
+      viewingBoardInline: false,
+      activeZoneIndex: 0,
+      edits: {} // { [specimenId]: { commonName, botanicalName, localName, characteristics, uses } }
+    };
+
+    // =========================================================================
+    // PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          theme: appState.theme,
+          studioEdit: appState.studioEdit,
+          activeCollectionId: appState.activeCollectionId,
+          activeSpecimenId: appState.activeSpecimenId,
+          edits: appState.edits
+        });
+      } catch (e) {
+        // Ignore transient host errors
+      }
+    }
+
+    async function loadPersistedState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved || typeof saved !== `object`) return;
+        if (saved.theme === `day` || saved.theme === `night`) appState.theme = saved.theme;
+        if (typeof saved.studioEdit === `boolean`) appState.studioEdit = saved.studioEdit;
+        if (saved.edits && typeof saved.edits === `object`) appState.edits = saved.edits;
+        if (saved.activeCollectionId) appState.activeCollectionId = saved.activeCollectionId;
+        if (saved.activeSpecimenId) appState.activeSpecimenId = saved.activeSpecimenId;
+      } catch (e) {
+        // Fresh session fallback
+      }
+    }
+
+    // =========================================================================
+    // HELPERS: DATA ACCESS & MERGING EDITS
+    // =========================================================================
+    function getCollection(colId) {
+      return COLLECTIONS.find(c => c.id === colId) || null;
+    }
+
+    function getSpecimenEffective(colId, item) {
+      const ov = appState.edits[item.id] || {};
+      return {
+        ...item,
+        commonName: ov.commonName !== undefined ? ov.commonName : item.commonName,
+        botanicalName: ov.botanicalName !== undefined ? ov.botanicalName : item.botanicalName,
+        localName: ov.localName !== undefined ? ov.localName : (item.localName || ``),
+        characteristics: ov.characteristics !== undefined ? ov.characteristics : item.characteristics,
+        uses: ov.uses !== undefined ? ov.uses : item.uses
+      };
+    }
+
+    function findBoardLocation(boardKey) {
+      if (!boardKey) return null;
+      for (const colObj of TIMBER_BOARD_COLUMNS) {
+        const rowIdx = colObj.items.indexOf(boardKey);
+        if (rowIdx !== -1) {
+          return { col: colObj.col, row: rowIdx + 1, label: boardKey };
+        }
+      }
+      return null;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // HEADER CONTROLS: THEME, STUDIO EDIT, SEARCH DROPDOWN
+    // =========================================================================
+    function applyThemeAndEditUI() {
+      const shell = document.getElementById(`app-shell`);
+      const themeBtn = document.getElementById(`theme-toggle-btn`);
+      const themeLabel = document.getElementById(`theme-toggle-label`);
+      const studioBtn = document.getElementById(`studio-toggle-btn`);
+      const studioLabel = document.getElementById(`studio-toggle-label`);
+
+      if (shell) {
+        shell.setAttribute(`data-theme`, appState.theme);
+        shell.setAttribute(`data-studio-edit`, String(appState.studioEdit));
+      }
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      if (themeBtn) themeBtn.setAttribute(`aria-pressed`, String(appState.theme === `night`));
+      if (themeLabel) themeLabel.textContent = appState.theme === `night` ? `Night` : `Day`;
+      if (studioBtn) studioBtn.setAttribute(`aria-pressed`, String(appState.studioEdit));
+      if (studioLabel) studioLabel.textContent = appState.studioEdit ? `Editing On` : `Studio Edit`;
+
+      const editables = document.querySelectorAll(`.editable-field`);
+      editables.forEach(el => {
+        el.setAttribute(`contenteditable`, appState.studioEdit ? `true` : `false`);
+      });
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `day` ? `night` : `day`;
+      applyThemeAndEditUI();
+      persistState();
+    }
+
+    function toggleStudioEdit() {
+      appState.studioEdit = !appState.studioEdit;
+      applyThemeAndEditUI();
+      persistState();
+    }
+
+    function getAllSearchEntries() {
+      const all = [];
+      for (const col of COLLECTIONS) {
+        for (const item of col.items) {
+          const eff = getSpecimenEffective(col.id, item);
+          all.push({
+            colId: col.id,
+            colShort: col.shortTitle,
+            item: eff
+          });
+        }
+      }
+      return all;
+    }
+
+    function renderSearchResults(query) {
+      const listEl = document.getElementById(`search-results-list`);
+      const badgeEl = document.getElementById(`search-count-badge`);
+      if (!listEl) return;
+
+      const q = (query || ``).trim().toLowerCase();
+      const entries = getAllSearchEntries().filter(entry => {
+        if (!q) return true;
+        const hay = `${entry.item.num} ${entry.item.commonName} ${entry.item.botanicalName} ${entry.item.localName} ${entry.item.characteristics} ${entry.item.uses} ${entry.colShort}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (badgeEl) badgeEl.textContent = `${entries.length} ${entries.length === 1 ? `entry` : `entries`}`;
+
+      if (!entries.length) {
+        listEl.innerHTML = `<div style="padding:14px; text-align:center; color:var(--secondary); font-size:0.84rem;">No specimens match "${escapeHtml(query)}". Try a taxon, common name, or #no.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(e => `
+        <button class="search-item-btn" type="button" onclick="selectFromSearch('${e.colId}', '${e.item.id}')">
+          <span class="search-code-pill">${escapeHtml(e.item.num)}</span>
+          <div class="search-item-main">
+            <div class="search-item-title">${escapeHtml(e.item.commonName)}</div>
+            <div class="search-item-sci">${escapeHtml(e.item.botanicalName)}</div>
+          </div>
+          <span class="search-col-badge">${escapeHtml(e.colShort)}</span>
+        </button>
+      `).join(``);
+    }
+
+    function openSearchDropdown() {
+      const dd = document.getElementById(`search-dropdown`);
+      const inp = document.getElementById(`search-input`);
+      if (dd) dd.classList.add(`is-open`);
+      if (inp) inp.setAttribute(`aria-expanded`, `true`);
+      renderSearchResults(inp ? inp.value : ``);
+    }
+
+    function closeSearchDropdown() {
+      const dd = document.getElementById(`search-dropdown`);
+      const inp = document.getElementById(`search-input`);
+      if (dd) dd.classList.remove(`is-open`);
+      if (inp) inp.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function handleSearchInput(val) {
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) clearBtn.classList.toggle(`is-visible`, val.length > 0);
+      openSearchDropdown();
+    }
+
+    function clearSearchInput() {
+      const inp = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (inp) {
+        inp.value = ``;
+        inp.focus();
+      }
+      if (clearBtn) clearBtn.classList.remove(`is-visible`);
+      renderSearchResults(``);
+    }
+
+    function selectFromSearch(colId, itemId) {
+      closeSearchDropdown();
+      openCollection(colId, itemId);
+    }
+
+    // =========================================================================
+    // OVERVIEW: 6 DASHBOARD TILES
+    // =========================================================================
+    function getTileSvg(colId) {
+      switch (colId) {
+        case `xylarium`:
+          return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10c4-1 7 1 11 0s5-1 7 0"/><path d="M3 14c5 1 8-1 12 0s4 1 6 0"/></svg>`;
+        case `carpology`:
+          return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 3 6 7 6 11a6 6 0 0 1-12 0c0-4 2-8 6-11Z"/><path d="M12 8v10"/></svg>`;
+        case `petrology`:
+          return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 8 7l6-3 6 5-2 9-9 2-5-3Z"/><path d="m8 7 5 6 7-4"/></svg>`;
+        case `botany`:
+          return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
+        case `treering`:
+          return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg>`;
+        default:
+          return `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m5 16 5-7 4 4 5-8"/><circle cx="19" cy="5" r="1.5" fill="currentColor"/></svg>`;
+      }
+    }
+
+    function renderOverviewTiles() {
+      const grid = document.getElementById(`tiles-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = COLLECTIONS.map(col => `
+        <button class="museum-tile ${col.highlight ? `is-leaf-highlight` : ``}" type="button" onclick="openCollection('${col.id}')">
+          <div class="tile-top-row">
+            <span class="tile-index-badge">${escapeHtml(col.badge)}</span>
+            <span class="tile-count-chip">${col.items.length} ${col.id === `forestry` ? `modules` : `specimens`}</span>
+          </div>
+          <div class="tile-visual-band">
+            <div class="tile-icon-emblem" aria-hidden="true">${getTileSvg(col.id)}</div>
+            <div>
+              <h2 class="tile-heading">${escapeHtml(col.title)}</h2>
+              <p class="tile-sub">${escapeHtml(col.subtitle)}</p>
+            </div>
+          </div>
+          <div class="tile-footer-row">
+            <span>${escapeHtml(col.footerNote)}</span>
+            <span class="tile-open-cue">Open &rarr;</span>
+          </div>
+        </button>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // NAVIGATION: OVERVIEW <-> 1/5 : 4/5 DETAIL VIEW
+    // =========================================================================
+    function returnToOverview() {
+      appState.activeCollectionId = null;
+      appState.activeSpecimenId = null;
+      appState.viewingBoardInline = false;
+
+      const ov = document.getElementById(`overview-view`);
+      const dv = document.getElementById(`detail-view`);
+      if (ov) ov.classList.remove(`is-hidden`);
+      if (dv) dv.classList.add(`is-hidden`);
+      persistState();
+    }
+
+    function openCollection(colId, itemId) {
+      const col = getCollection(colId);
+      if (!col) return;
+
+      appState.activeCollectionId = col.id;
+      appState.viewingBoardInline = false;
+      const targetItem = (itemId && col.items.find(x => x.id === itemId)) || col.items[0];
+      appState.activeSpecimenId = targetItem ? targetItem.id : null;
+      appState.carouselSlot = 0;
+      resetZoom(true);
+
+      const ov = document.getElementById(`overview-view`);
+      const dv = document.getElementById(`detail-view`);
+      if (ov) ov.classList.add(`is-hidden`);
+      if (dv) dv.classList.remove(`is-hidden`);
+
+      renderLeftPane();
+      renderActiveDetail();
+      persistState();
+    }
+
+    function selectSpecimen(itemId) {
+      appState.activeSpecimenId = itemId;
+      appState.viewingBoardInline = false;
+      appState.carouselSlot = 0;
+      resetZoom(true);
+      renderLeftPane();
+      renderActiveDetail();
+      persistState();
+    }
+
+    function renderLeftPane() {
+      const col = getCollection(appState.activeCollectionId);
+      if (!col) return;
+
+      const titleEl = document.getElementById(`left-pane-title`);
+      const countEl = document.getElementById(`left-pane-count`);
+      const listEl = document.getElementById(`left-sample-list`);
+
+      if (titleEl) titleEl.textContent = col.shortTitle;
+      if (countEl) countEl.textContent = String(col.items.length);
+      if (!listEl) return;
+
+      listEl.innerHTML = col.items.map(raw => {
+        const item = getSpecimenEffective(col.id, raw);
+        const isActive = item.id === appState.activeSpecimenId;
+        return `
+          <button class="sample-row-btn ${isActive ? `is-active` : ``}" type="button" onclick="selectSpecimen('${item.id}')" role="listitem" aria-current="${isActive ? `true` : `false`}">
+            <span class="sample-row-num">${escapeHtml(item.num)}</span>
+            <span class="sample-row-name">${escapeHtml(item.commonName)}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const activeBtn = listEl.querySelector(`.sample-row-btn.is-active`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === `function`) {
+        activeBtn.scrollIntoView({ block: `nearest` });
+      }
+    }
+
+    // =========================================================================
+    // SPECIMEN DETAIL RENDERING & 2-SLOT CAROUSEL + ZOOM/PAN
+    // =========================================================================
+    function renderActiveDetail() {
+      const col = getCollection(appState.activeCollectionId);
+      if (!col) return;
+
+      const specLayout = document.getElementById(`specimen-detail-layout`);
+      const modLayout = document.getElementById(`module-detail-layout`);
+
+      if (col.id === `forestry` || appState.viewingBoardInline) {
+        if (specLayout) specLayout.classList.add(`is-hidden`);
+        if (modLayout) modLayout.classList.remove(`is-hidden`);
+        if (appState.viewingBoardInline) {
+          renderComparativeBoardWorkspace(true);
+        } else {
+          renderForestryModuleWorkspace();
+        }
+        return;
+      }
+
+      if (specLayout) specLayout.classList.remove(`is-hidden`);
+      if (modLayout) modLayout.classList.add(`is-hidden`);
+
+      const rawItem = col.items.find(x => x.id === appState.activeSpecimenId) || col.items[0];
+      if (!rawItem) return;
+      const item = getSpecimenEffective(col.id, rawItem);
+
+      const colTag = document.getElementById(`dossier-collection-tag`);
+      const numEl = document.getElementById(`dossier-number`);
+      const boardBadge = document.getElementById(`dossier-board-badge`);
+      const commonEl = document.getElementById(`dossier-common-name`);
+      const botEl = document.getElementById(`dossier-botanical-name`);
+      const localRow = document.getElementById(`dossier-local-name-row`);
+      const localEl = document.getElementById(`dossier-local-name`);
+      const charEl = document.getElementById(`dossier-characteristics`);
+      const usesEl = document.getElementById(`dossier-uses`);
+      const extraGrid = document.getElementById(`dossier-extra-grid`);
+      const boardBtn = document.getElementById(`board-drawer-btn`);
+
+      if (colTag) colTag.textContent = col.shortTitle;
+      if (numEl) numEl.textContent = item.num;
+
+      const boardLoc = col.id === `xylarium` ? findBoardLocation(rawItem.boardKey) : null;
+      if (boardBadge) {
+        if (col.id === `xylarium`) {
+          boardBadge.style.display = `inline-block`;
+          boardBadge.textContent = boardLoc
+            ? `Board Col ${boardLoc.col} · Row ${boardLoc.row} (${boardLoc.label})`
+            : `Supplementary Register`;
+        } else if (col.id === `carpology`) {
+          boardBadge.style.display = `inline-block`;
+          boardBadge.textContent = `SCTS Accession 2026`;
+        } else {
+          boardBadge.style.display = `none`;
+        }
+      }
+
+      if (commonEl) commonEl.textContent = item.commonName;
+      if (botEl) botEl.textContent = item.botanicalName;
+      if (localRow && localEl) {
+        if (col.id === `carpology` || item.localName) {
+          localRow.classList.remove(`is-hidden`);
+          localEl.textContent = item.localName || `— (Register blank)`;
+        } else {
+          localRow.classList.add(`is-hidden`);
+        }
+      }
+      if (charEl) charEl.textContent = item.characteristics;
+      if (usesEl) usesEl.textContent = item.uses;
+
+      if (extraGrid) {
+        if (col.id === `xylarium`) {
+          extraGrid.innerHTML = `
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Register Source</div>
+              <div class="extra-kv-val">Forest Specimen Register (${item.num}/40)</div>
+            </div>
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Exhibit Board Position</div>
+              <div class="extra-kv-val">${boardLoc ? `Col ${boardLoc.col}, Row ${boardLoc.row} — ${boardLoc.label}` : `Not on 6×7 Timber Board`}</div>
+            </div>
+          `;
+        } else if (col.id === `carpology`) {
+          extraGrid.innerHTML = `
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Institution &amp; Year</div>
+              <div class="extra-kv-val">SCTS Miran Saheb • 2026</div>
+            </div>
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Germplasm Form</div>
+              <div class="extra-kv-val">${escapeHtml((rawItem.form || `Seed`).replace(`-`, ` / `).toUpperCase())}</div>
+            </div>
+          `;
+        } else if (col.id === `treering`) {
+          extraGrid.innerHTML = `
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Mean Ring Width / Ratio</div>
+              <div class="extra-kv-val">${escapeHtml(rawItem.meanWidth)} (${escapeHtml(rawItem.ratio)})</div>
+            </div>
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Pith Observation</div>
+              <div class="extra-kv-val">${escapeHtml(rawItem.pith)}</div>
+            </div>
+          `;
+        } else {
+          extraGrid.innerHTML = `
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Curatorial Unit</div>
+              <div class="extra-kv-val">SCTS Forest Museum, Miran Sahib</div>
+            </div>
+            <div class="extra-kv-box">
+              <div class="extra-kv-key">Archive Code</div>
+              <div class="extra-kv-val">${escapeHtml(col.shortTitle)} • ${escapeHtml(item.num)}</div>
+            </div>
+          `;
+        }
+      }
+
+      if (boardBtn) {
+        boardBtn.classList.toggle(`is-hidden`, col.id !== `xylarium`);
+      }
+
+      renderCarouselMedia(col.id, item, rawItem);
+      applyThemeAndEditUI();
+    }
+
+    function setCarouselSlot(slotIdx) {
+      appState.carouselSlot = slotIdx === 1 ? 1 : 0;
+      const col = getCollection(appState.activeCollectionId);
+      if (!col || col.id === `forestry`) return;
+      const rawItem = col.items.find(x => x.id === appState.activeSpecimenId) || col.items[0];
+      if (!rawItem) return;
+      renderCarouselMedia(col.id, getSpecimenEffective(col.id, rawItem), rawItem);
+    }
+
+    function stepCarousel(delta) {
+      setCarouselSlot(appState.carouselSlot === 0 ? 1 : 0);
+    }
+
+    // Zoom & Pan (Dedicated + / - buttons, sub-scale zoom out down to 40%)
+    function adjustZoom(delta) {
+      appState.zoom = Math.max(0.4, Math.min(3.0, Math.round((appState.zoom + delta) * 100) / 100));
+      applyZoomTransform();
+    }
+
+    function resetZoom(silent) {
+      appState.zoom = 1.0;
+      appState.panX = 0;
+      appState.panY = 0;
+      if (!silent) applyZoomTransform();
+    }
+
+    function applyZoomTransform() {
+      const stage = document.getElementById(`carousel-stage`);
+      const readout = document.getElementById(`zoom-readout`);
+      if (stage) {
+        stage.style.transform = `translate(${appState.panX}px, ${appState.panY}px) scale(${appState.zoom})`;
+      }
+      if (readout) {
+        readout.textContent = `${Math.round(appState.zoom * 100)}%`;
+      }
+    }
+
+    function startPan(e) {
+      if (e.target && e.target.closest(`button`)) return;
+      appState.isPanning = true;
+      appState.panStartX = e.clientX - appState.panX;
+      appState.panStartY = e.clientY - appState.panY;
+    }
+
+    function movePan(e) {
+      if (!appState.isPanning) return;
+      appState.panX = e.clientX - appState.panStartX;
+      appState.panY = e.clientY - appState.panStartY;
+      applyZoomTransform();
+    }
+
+    function endPan() {
+      appState.isPanning = false;
+    }
+
+    function handleSourceImgError(imgEl) {
+      if (!imgEl) return;
+      imgEl.style.display = `none`;
+      const fallback = imgEl.nextElementSibling;
+      if (fallback) fallback.style.display = `block`;
+    }
+
+    // =========================================================================
+    // PROCEDURAL MUSEUM SPECIMEN PLATES (2-SLOT CAROUSEL)
+    // =========================================================================
+    function renderCarouselMedia(colId, item, rawItem) {
+      const stage = document.getElementById(`carousel-stage`);
+      const tab1 = document.getElementById(`carousel-tab-1`);
+      const tab2 = document.getElementById(`carousel-tab-2`);
+      const dot1 = document.getElementById(`carousel-dot-1`);
+      const dot2 = document.getElementById(`carousel-dot-2`);
+      const cap = document.getElementById(`carousel-slot-caption`);
+
+      const slot = appState.carouselSlot;
+      if (tab1) { tab1.classList.toggle(`is-active`, slot === 0); tab1.setAttribute(`aria-selected`, String(slot === 0)); }
+      if (tab2) { tab2.classList.toggle(`is-active`, slot === 1); tab2.setAttribute(`aria-selected`, String(slot === 1)); }
+      if (dot1) dot1.classList.toggle(`is-active`, slot === 0);
+      if (dot2) dot2.classList.toggle(`is-active`, slot === 1);
+
+      if (tab1 && tab2) {
+        const uploadedPair = UPLOADED_PHOTO_PAIRS[item.id];
+        if (uploadedPair) {
+          tab1.textContent = `Slot 1 • Uploaded photograph`;
+          tab2.textContent = `Slot 2 • Uploaded photograph`;
+        } else if (colId === `xylarium`) {
+          tab1.textContent = `Slot 1 • Timber Block`;
+          tab2.textContent = `Slot 2 • End-Grain Section`;
+        } else if (colId === `carpology`) {
+          tab1.textContent = `Slot 1 • Specimen Jar`;
+          tab2.textContent = `Slot 2 • Seed Dissection`;
+        } else if (colId === `petrology`) {
+          tab1.textContent = `Slot 1 • Hand Specimen`;
+          tab2.textContent = `Slot 2 • Watershed Profile`;
+        } else if (colId === `botany`) {
+          tab1.textContent = `Slot 1 • Herbarium Sheet`;
+          tab2.textContent = `Slot 2 • Diagnostic Detail`;
+        } else {
+          tab1.textContent = `Slot 1 • Ring Disc / Core`;
+          tab2.textContent = `Slot 2 • Ring-Width Graph`;
+        }
+      }
+
+      if (cap) {
+        const uploadedPair = UPLOADED_PHOTO_PAIRS[item.id];
+        if (uploadedPair) {
+          cap.textContent = `Uploaded photograph • ${item.num} ${item.commonName} (${item.botanicalName})`;
+        } else {
+          cap.textContent = `Slot ${slot + 1} • ${item.num} ${item.commonName}`;
+        }
+      }
+
+      if (!stage) return;
+
+      const uploadedPair = UPLOADED_PHOTO_PAIRS[item.id];
+      if (uploadedPair) {
+        const fallbackSvg = colId === `xylarium` ? buildXylariumSvg(item, rawItem, slot) : buildCarpologySvg(item, rawItem, slot);
+        stage.innerHTML = `
+          <div style="position:relative; width:100%; height:100%; display:grid; place-items:center;">
+            <img src="${uploadedPair[slot]}" alt="${escapeHtml(item.num)} ${escapeHtml(item.commonName)} — uploaded specimen photograph, slot ${slot + 1}" style="display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;" onerror="handleSourceImgError(this)">
+            <div style="display:none; width:100%; height:100%;">${fallbackSvg}</div>
+          </div>`;
+      } else if (colId === `xylarium`) {
+        stage.innerHTML = buildXylariumSvg(item, rawItem, slot);
+      } else if (colId === `carpology`) {
+        stage.innerHTML = buildCarpologySvg(item, rawItem, slot);
+      } else if (colId === `petrology`) {
+        stage.innerHTML = buildPetrologySvg(item, rawItem, slot);
+      } else if (colId === `botany`) {
+        stage.innerHTML = buildBotanySvg(item, rawItem, slot);
+      } else if (colId === `treering`) {
+        stage.innerHTML = buildTreeRingSvg(item, rawItem, slot);
+      }
+
+      applyZoomTransform();
+    }
+
+    function buildXylariumSvg(item, rawItem, slot) {
+      const guild = rawItem.guild || `heartwood`;
+      let baseFill = `var(--spec-wood-mid)`;
+      let grainFill = `var(--spec-wood-dark)`;
+      let barkFill = `var(--spec-bark-dark)`;
+
+      if (guild === `boxwood-white` || guild === `olive-creamy`) {
+        baseFill = `var(--spec-wood-white)`; grainFill = `var(--spec-wood-light)`;
+      } else if (guild === `deodar-red` || guild === `red-hardwood`) {
+        baseFill = `var(--spec-wood-red)`; grainFill = `var(--spec-bark-dark)`;
+      } else if (guild === `dense-dark` || guild === `walnut-gi`) {
+        baseFill = `var(--spec-wood-dark)`; grainFill = `var(--spec-bark-dark)`;
+      } else if (guild === `light-conifer` || guild === `conifer-nopith` || guild === `light-hardwood`) {
+        baseFill = `var(--spec-wood-light)`; grainFill = `var(--spec-wood-mid)`;
+      } else if (guild === `birch-peel`) {
+        baseFill = `var(--spec-wood-light)`; barkFill = `var(--spec-bark-silver)`;
+      }
+
+      if (slot === 0) {
+        const isBirch = guild === `birch-peel`;
+        const isWavy = guild === `wavy-grain` || guild === `walnut-gi`;
+        const isSpiny = rawItem.num === `#02`;
+        const hasResin = guild === `conifer-resin`;
+        return `
+          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Timber Block">
+            <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <!-- Specimen Timber Block -->
+            <g transform="translate(115, 58)">
+              <!-- Shadow -->
+              <rect x="14" y="16" width="230" height="300" rx="8" fill="var(--spec-stage-bg)" opacity="0.22"/>
+              <!-- Main Face -->
+              <rect x="0" y="0" width="230" height="300" rx="8" fill="${baseFill}" stroke="var(--spec-bark-dark)" stroke-width="2.5"/>
+              <!-- Longitudinal Wood Grain -->
+              ${isWavy
+                ? `<path d="M35 12 Q65 90 35 170 T45 288 M85 12 Q115 95 82 175 T95 288 M135 12 Q165 85 130 165 T145 288 M180 12 Q205 100 175 185 T188 288" stroke="${grainFill}" stroke-width="2.2" fill="none" opacity="0.55"/>`
+                : `<path d="M32 10 V290 M68 10 V290 M105 10 V290 M142 10 V290 M176 10 V290 M205 10 V290" stroke="${grainFill}" stroke-width="1.8" opacity="0.42" stroke-dasharray="18 4"/>`
+              }
+              <!-- Bark Side Edge -->
+              <rect x="0" y="0" width="38" height="300" rx="6" fill="${barkFill}"/>
+              ${isBirch ? `
+                <path d="M10 38 C32 45 48 64 36 86 C26 76 18 68 8 66 Z" fill="var(--spec-paper)" stroke="var(--outline)" stroke-width="1.2"/>
+                <path d="M8 140 C36 146 56 172 39 194 C28 182 16 176 8 174 Z" fill="var(--spec-paper)" stroke="var(--outline)" stroke-width="1.2"/>
+                <path d="M12 228 C34 232 44 252 34 268 C24 258 14 254 10 252 Z" fill="var(--spec-paper)" stroke="var(--outline)" stroke-width="1.2"/>
+                <line x1="8" y1="98" x2="26" y2="98" stroke="var(--spec-bark-dark)" stroke-width="2"/>
+                <line x1="12" y1="208" x2="28" y2="208" stroke="var(--spec-bark-dark)" stroke-width="2"/>
+              ` : ``}
+              ${isSpiny ? `
+                <polygon points="38,55 58,48 38,68" fill="var(--spec-bark-dark)"/>
+                <polygon points="38,145 60,138 38,158" fill="var(--spec-bark-dark)"/>
+                <polygon points="38,235 56,228 38,248" fill="var(--spec-bark-dark)"/>
+              ` : ``}
+              ${hasResin ? `
+                <circle cx="122" cy="115" r="7" fill="var(--spec-resin)" opacity="0.88"/>
+                <path d="M122 122 Q126 155 119 175" stroke="var(--spec-resin)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <circle cx="164" cy="212" r="5" fill="var(--spec-resin)" opacity="0.82"/>
+              ` : ``}
+              <!-- Brass Museum Plaque -->
+              <rect x="64" y="218" width="142" height="58" rx="6" fill="var(--spec-paper)" stroke="var(--spec-gold)" stroke-width="2"/>
+              <text x="135" y="241" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-surface)">SCTS ${escapeHtml(item.num)}</text>
+              <text x="135" y="261" text-anchor="middle" font-family="Literata, serif" font-size="12" font-weight="600" fill="var(--primary)">${escapeHtml(item.commonName.slice(0, 18))}</text>
+            </g>
+            <!-- Technical Annotation Card -->
+            <g transform="translate(382, 74)">
+              <text x="0" y="16" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">XYLARIUM ARCHIVE PLATE</text>
+              <text x="0" y="46" font-family="Literata, serif" font-size="22" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.commonName.slice(0, 20))}</text>
+              <text x="0" y="70" font-family="Literata, serif" font-style="italic" font-size="15" fill="var(--primary)">${escapeHtml(item.botanicalName.slice(0, 26))}</text>
+              <line x1="0" y1="90" x2="205" y2="90" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="0" y="114" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">SPECIMEN ID: ${escapeHtml(item.num)}</text>
+              <text x="0" y="136" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">VIEW: RADIAL / BARK FACE</text>
+              ${rawItem.driveSlots ? `<text x="0" y="158" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)">FILE: ${escapeHtml(rawItem.driveSlots[0])}</text>` : ``}
+              <!-- Scale Bar (10 cm) -->
+              <g transform="translate(0, 224)">
+                <rect x="0" y="0" width="150" height="8" fill="none" stroke="var(--on-surface)" stroke-width="1.2"/>
+                <rect x="0" y="0" width="30" height="8" fill="var(--on-surface)"/>
+                <rect x="60" y="0" width="30" height="8" fill="var(--on-surface)"/>
+                <rect x="120" y="0" width="30" height="8" fill="var(--on-surface)"/>
+                <text x="0" y="23" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">0</text>
+                <text x="72" y="23" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">5 cm</text>
+                <text x="132" y="23" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">10 cm</text>
+              </g>
+            </g>
+          </svg>`;
+      }
+
+      // Slot 2: Transverse Cross-Section / Growth Ring & Pith Anatomy
+      const noPith = guild === `conifer-nopith` || rawItem.num === `#21`;
+      const isDeodarPole = rawItem.num === `#08`;
+      return `
+        <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Transverse Section">
+          <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <g transform="translate(220, 220)">
+            <circle cx="0" cy="0" r="154" fill="${barkFill}"/>
+            <circle cx="0" cy="0" r="142" fill="${baseFill}"/>
+            <circle cx="0" cy="0" r="126" fill="none" stroke="${grainFill}" stroke-width="${isDeodarPole ? `4` : `2`}" opacity="0.65"/>
+            <circle cx="0" cy="0" r="108" fill="none" stroke="${grainFill}" stroke-width="${isDeodarPole ? `3.5` : `1.8`}" opacity="0.6"/>
+            <circle cx="0" cy="0" r="88" fill="none" stroke="${grainFill}" stroke-width="${isDeodarPole ? `3.5` : `1.8`}" opacity="0.65"/>
+            <circle cx="0" cy="0" r="66" fill="none" stroke="${grainFill}" stroke-width="2" opacity="0.7"/>
+            <circle cx="0" cy="0" r="44" fill="none" stroke="${grainFill}" stroke-width="1.8" opacity="0.7"/>
+            <circle cx="0" cy="0" r="22" fill="none" stroke="${grainFill}" stroke-width="1.6" opacity="0.7"/>
+            <!-- Medullary Rays -->
+            <line x1="-140" y1="0" x2="140" y2="0" stroke="${grainFill}" stroke-width="1" opacity="0.35"/>
+            <line x1="0" y1="-140" x2="0" y2="140" stroke="${grainFill}" stroke-width="1" opacity="0.35"/>
+            <line x1="-98" y1="-98" x2="98" y2="98" stroke="${grainFill}" stroke-width="1" opacity="0.3"/>
+            <line x1="-98" y1="98" x2="98" y2="-98" stroke="${grainFill}" stroke-width="1" opacity="0.3"/>
+            ${noPith
+              ? `<circle cx="0" cy="0" r="12" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="3 3"/>`
+              : `<circle cx="0" cy="0" r="8" fill="${grainFill}"/>`
+            }
+          </g>
+          <g transform="translate(405, 84)">
+            <text x="0" y="16" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">SLOT 2 • CROSS-SECTION</text>
+            <text x="0" y="44" font-family="Literata, serif" font-size="19" font-weight="600" fill="var(--on-surface)">Transverse Anatomy</text>
+            ${rawItem.driveSlots ? `<text x="0" y="68" font-family="Geist Mono, monospace" font-size="11" fill="var(--primary)">${escapeHtml(rawItem.driveSlots[1])}</text>` : ``}
+            <text x="0" y="96" font-family="Nunito Sans, sans-serif" font-size="13" fill="var(--on-surface-variant)">${noPith ? `No central pith observed` : `Distinct heartwood &amp; pith`}</text>
+            <text x="0" y="118" font-family="Nunito Sans, sans-serif" font-size="13" fill="var(--on-surface-variant)">${isDeodarPole ? `Thick summer / thin winter rings` : `Concentric seasonal rings`}</text>
+            <rect x="0" y="150" width="185" height="92" rx="8" fill="var(--surface-elevated)" stroke="var(--outline-variant)"/>
+            <text x="12" y="174" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">KEY DIAGNOSTIC</text>
+            <text x="12" y="196" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">${escapeHtml(item.commonName.slice(0, 22))}</text>
+            <text x="12" y="216" font-family="Literata, serif" font-style="italic" font-size="12" fill="var(--primary)">${escapeHtml(item.botanicalName.slice(0, 24))}</text>
+          </g>
+        </svg>`;
+    }
+
+    function buildCarpologySvg(item, rawItem, slot) {
+      const form = rawItem.form || `drupe`;
+      let seedShape = `<ellipse cx="0" cy="0" rx="22" ry="14" fill="var(--spec-wood-dark)"/>`;
+      if (form === `winged-cone`) {
+        seedShape = `
+          <g transform="translate(-14, 0)">
+            <path d="M0 0 C12 -22 36 -28 52 -16 C40 -2 24 6 0 4 Z" fill="var(--spec-wood-light)" stroke="var(--spec-wood-mid)"/>
+            <ellipse cx="-2" cy="2" rx="9" ry="6" fill="var(--spec-wood-dark)"/>
+          </g>`;
+      } else if (form === `pod`) {
+        seedShape = `
+          <path d="M-45 -10 Q0 -18 45 -6 Q38 14 -38 10 Z" fill="var(--spec-wood-mid)" stroke="var(--spec-bark-dark)"/>
+          <circle cx="-18" cy="0" r="6" fill="var(--spec-wood-dark)"/>
+          <circle cx="4" cy="0" r="6" fill="var(--spec-wood-dark)"/>
+          <circle cx="26" cy="0" r="6" fill="var(--spec-wood-dark)"/>`;
+      } else if (form === `morel`) {
+        seedShape = `
+          <path d="M-18 6 C-20 -26 20 -26 18 6 Z" fill="var(--spec-bark-dark)"/>
+          <rect x="-7" y="6" width="14" height="22" rx="4" fill="var(--spec-wood-light)"/>
+          <circle cx="-6" cy="-10" r="4" fill="var(--spec-wood-mid)"/><circle cx="5" cy="-12" r="4" fill="var(--spec-wood-mid)"/><circle cx="0" cy="-2" r="4" fill="var(--spec-wood-mid)"/>`;
+      } else if (form === `hip-berry`) {
+        seedShape = `
+          <ellipse cx="-16" cy="0" rx="14" ry="18" fill="var(--data-3)"/>
+          <ellipse cx="18" cy="4" rx="13" ry="16" fill="var(--data-3)"/>
+          <path d="M-16 -18 L-14 -26 M18 -12 L20 -20" stroke="var(--spec-foliage-dark)" stroke-width="2.5"/>`;
+      } else if (form === `nut-capsule`) {
+        seedShape = `
+          <circle cx="0" cy="0" r="24" fill="var(--spec-wood-red)" stroke="var(--spec-bark-dark)" stroke-width="2"/>
+          <ellipse cx="-5" cy="-6" rx="10" ry="7" fill="var(--spec-wood-light)" opacity="0.45"/>`;
+      }
+
+      if (slot === 0) {
+        return `
+          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Seed Specimen Jar">
+            <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <!-- Museum Glass Jar -->
+            <g transform="translate(115, 58)">
+              <rect x="34" y="0" width="132" height="26" rx="5" fill="var(--spec-gold)" stroke="var(--spec-bark-dark)" stroke-width="2"/>
+              <rect x="16" y="26" width="168" height="278" rx="22" fill="var(--surface-elevated)" stroke="var(--outline)" stroke-width="2.5" opacity="0.9"/>
+              <g transform="translate(100, 118)">${seedShape}</g>
+              <g transform="translate(76, 178) scale(0.75)">${seedShape}</g>
+              <g transform="translate(128, 176) scale(0.75)">${seedShape}</g>
+              <!-- Jar Label -->
+              <rect x="30" y="218" width="140" height="62" rx="6" fill="var(--spec-paper)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="100" y="239" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--tertiary)">SCTS SEED #${escapeHtml(item.num)}</text>
+              <text x="100" y="257" text-anchor="middle" font-family="Literata, serif" font-size="13" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.commonName.slice(0, 18))}</text>
+              <text x="100" y="272" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="var(--secondary)">ACCESSION 2026</text>
+            </g>
+            <g transform="translate(348, 86)">
+              <text x="0" y="16" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">CARPOLOGY GERMPLASM JAR</text>
+              <text x="0" y="46" font-family="Literata, serif" font-size="22" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.commonName.slice(0, 20))}</text>
+              <text x="0" y="70" font-family="Literata, serif" font-style="italic" font-size="15" fill="var(--primary)">${escapeHtml(item.botanicalName.slice(0, 26))}</text>
+              <line x1="0" y1="90" x2="230" y2="90" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="0" y="118" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">S. NO.: ${escapeHtml(item.num)}</text>
+              <text x="0" y="140" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">LOCAL: ${escapeHtml(item.localName || `Not specified`)}</text>
+              <text x="0" y="162" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">LOCATION: SCTS MIRAN SAHEB</text>
+            </g>
+          </svg>`;
+      }
+
+      return `
+        <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Seed Cross-Section">
+          <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <g transform="translate(220, 220)">
+            <ellipse cx="0" cy="0" rx="115" ry="78" fill="var(--spec-bark-dark)"/>
+            <ellipse cx="0" cy="0" rx="98" ry="62" fill="var(--spec-wood-light)"/>
+            <ellipse cx="-14" cy="0" rx="52" ry="32" fill="var(--spec-paper)" stroke="var(--tertiary)" stroke-width="2"/>
+            <path d="M22 -14 C50 -16 62 0 46 14 C34 22 18 14 22 -14 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <!-- Callout leaders -->
+            <line x1="-102" y1="-44" x2="-155" y2="-82" stroke="var(--on-surface)" stroke-width="1.3"/>
+            <text x="-160" y="-88" text-anchor="end" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">TESTA (SEED COAT)</text>
+            <line x1="-22" y1="-26" x2="-55" y2="-112" stroke="var(--on-surface)" stroke-width="1.3"/>
+            <text x="-55" y="-120" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">ENDOSPERM</text>
+            <line x1="48" y1="8" x2="128" y2="70" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="132" y="76" font-family="Geist Mono, monospace" font-size="11" fill="var(--primary)">EMBRYO AXIS</text>
+          </g>
+          <text x="54" y="64" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">SLOT 2 • MORPHOLOGICAL DISSECTION • ${escapeHtml(item.commonName.toUpperCase())}</text>
+        </svg>`;
+    }
+
+    function buildPetrologySvg(item, rawItem, slot) {
+      const rockType = rawItem.rockType || `sedimentary`;
+      let rockFill = `var(--spec-stone-2)`;
+      if (rockType === `shale`) rockFill = `var(--data-3)`;
+      else if (rockType === `carbonate`) rockFill = `var(--data-4)`;
+      else if (rockType === `metamorphic` || rockType === `alluvial`) rockFill = `var(--spec-stone-1)`;
+      else if (rockType === `gneiss`) rockFill = `var(--spec-stone-3)`;
+
+      if (slot === 0) {
+        return `
+          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Rock Specimen">
+            <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <g transform="translate(80, 75)">
+              <polygon points="40,180 75,55 185,28 275,85 260,210 145,245 48,218" fill="${rockFill}" stroke="var(--spec-bark-dark)" stroke-width="2.5"/>
+              <path d="M75 110 L255 95 M62 155 L252 140 M70 198 L242 182" stroke="var(--spec-paper)" stroke-width="2" opacity="0.45"/>
+              <circle cx="135" cy="128" r="8" fill="var(--spec-paper)" opacity="0.55"/>
+              <circle cx="195" cy="168" r="11" fill="var(--spec-bark-dark)" opacity="0.35"/>
+            </g>
+            <g transform="translate(388, 95)">
+              <text x="0" y="14" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">PETROLOGY HAND SPECIMEN</text>
+              <text x="0" y="44" font-family="Literata, serif" font-size="21" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.commonName)}</text>
+              <text x="0" y="68" font-family="Literata, serif" font-style="italic" font-size="14" fill="var(--primary)">${escapeHtml(item.botanicalName)}</text>
+              <line x1="0" y1="88" x2="200" y2="88" stroke="var(--outline-variant)"/>
+              <text x="0" y="114" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">CODE: ${escapeHtml(item.num)}</text>
+              <text x="0" y="136" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">CURRICULUM: SOIL CONSERVATION</text>
+            </g>
+          </svg>`;
+      }
+
+      return `
+        <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Watershed Profile">
+          <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <path d="M60 110 L230 165 L390 255 L580 285 L580 370 L60 370 Z" fill="${rockFill}" opacity="0.85"/>
+          <path d="M60 110 L230 165 L390 255 L580 285" stroke="var(--primary)" stroke-width="5" fill="none"/>
+          <rect x="295" y="185" width="44" height="58" rx="4" fill="var(--spec-stone-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="60" y="64" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">SLOT 2 • WATERSHED SLOPE &amp; GABION PROFILE</text>
+          <text x="355" y="208" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">CHECK-DAM / RETAINING STRUCTURE</text>
+        </svg>`;
+    }
+
+    function buildBotanySvg(item, rawItem, slot) {
+      const style = rawItem.leafStyle || `ovate`;
+      let flora = `<ellipse cx="0" cy="0" rx="48" ry="88" fill="var(--spec-foliage)" stroke="var(--spec-foliage-dark)" stroke-width="2"/><line x1="0" y1="-82" x2="0" y2="108" stroke="var(--spec-foliage-dark)" stroke-width="3"/>`;
+      if (style === `palmate`) {
+        flora = `<path d="M0 70 L-72 28 L-45 -18 L-90 -42 L-30 -55 L0 -105 L30 -55 L90 -42 L45 -18 L72 28 Z" fill="var(--spec-foliage)" stroke="var(--spec-foliage-dark)" stroke-width="2"/><line x1="0" y1="70" x2="0" y2="115" stroke="var(--spec-wood-dark)" stroke-width="4"/>`;
+      } else if (style === `fascicle`) {
+        flora = `<path d="M0 95 L-48 -95 M0 95 L0 -108 M0 95 L48 -95" stroke="var(--spec-foliage)" stroke-width="4" stroke-linecap="round"/><rect x="-7" y="84" width="14" height="24" rx="3" fill="var(--spec-wood-mid)"/>`;
+      } else if (style === `pinnate` || style === `yew`) {
+        flora = `<line x1="0" y1="-98" x2="0" y2="110" stroke="var(--spec-foliage-dark)" stroke-width="3"/>
+          <ellipse cx="-32" cy="-58" rx="26" ry="11" transform="rotate(-18 -32 -58)" fill="var(--spec-foliage)"/>
+          <ellipse cx="32" cy="-58" rx="26" ry="11" transform="rotate(18 32 -58)" fill="var(--spec-foliage)"/>
+          <ellipse cx="-34" cy="-16" rx="28" ry="12" transform="rotate(-18 -34 -16)" fill="var(--spec-foliage)"/>
+          <ellipse cx="34" cy="-16" rx="28" ry="12" transform="rotate(18 34 -16)" fill="var(--spec-foliage)"/>
+          <ellipse cx="-32" cy="26" rx="26" ry="11" transform="rotate(-18 -32 26)" fill="var(--spec-foliage)"/>
+          <ellipse cx="32" cy="26" rx="26" ry="11" transform="rotate(18 32 26)" fill="var(--spec-foliage)"/>`;
+      } else if (style === `trillium`) {
+        flora = `<ellipse cx="0" cy="-48" rx="32" ry="44" fill="var(--spec-foliage)"/>
+          <ellipse cx="-48" cy="24" rx="38" ry="26" transform="rotate(-35 -48 24)" fill="var(--spec-foliage)"/>
+          <ellipse cx="48" cy="24" rx="38" ry="26" transform="rotate(35 48 24)" fill="var(--spec-foliage)"/>
+          <circle cx="0" cy="0" r="10" fill="var(--data-3)"/>`;
+      }
+
+      if (slot === 0) {
+        return `
+          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Herbarium Sheet">
+            <rect x="95" y="24" width="450" height="392" rx="6" fill="var(--spec-paper)" stroke="var(--outline)" stroke-width="2"/>
+            <g transform="translate(295, 195)">${flora}</g>
+            <!-- Mounting Linen Strips -->
+            <rect x="280" y="278" width="30" height="8" fill="var(--surface-container-high)" stroke="var(--outline-variant)"/>
+            <rect x="282" y="135" width="26" height="7" fill="var(--surface-container-high)" stroke="var(--outline-variant)"/>
+            <!-- Herbarium Stamp & Label -->
+            <rect x="330" y="318" width="196" height="80" fill="var(--surface-elevated)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <text x="340" y="338" font-family="Geist Mono, monospace" font-size="9" fill="var(--tertiary)" font-weight="700">SCTS HERBARIUM • ${escapeHtml(item.num)}</text>
+            <text x="340" y="358" font-family="Literata, serif" font-size="14" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.commonName.slice(0, 22))}</text>
+            <text x="340" y="378" font-family="Literata, serif" font-style="italic" font-size="12" fill="var(--primary)">${escapeHtml(item.botanicalName.slice(0, 24))}</text>
+          </svg>`;
+      }
+
+      return `
+        <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Diagnostic Venation">
+          <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <g transform="translate(320, 225) scale(1.25)">${flora}</g>
+          <text x="54" y="64" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">SLOT 2 • DIAGNOSTIC TAXONOMIC DETAIL • ${escapeHtml(item.botanicalName)}</text>
+        </svg>`;
+    }
+
+    function buildTreeRingSvg(item, rawItem, slot) {
+      const rings = rawItem.rings || 18;
+      if (slot === 0) {
+        let circles = ``;
+        for (let r = rings; r >= 1; r--) {
+          const rad = r * 7.8;
+          const sw = (r % 5 === 0) ? 2.4 : 1.3;
+          circles += `<circle cx="0" cy="0" r="${rad}" fill="none" stroke="var(--spec-wood-dark)" stroke-width="${sw}" opacity="${r % 5 === 0 ? 0.85 : 0.55}"/>`;
+        }
+        return `
+          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(item.commonName)} Tree Ring Disc">
+            <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <g transform="translate(225, 220)">
+              <circle cx="0" cy="0" r="${rings * 7.8 + 12}" fill="var(--spec-bark-dark)"/>
+              <circle cx="0" cy="0" r="${rings * 7.8 + 4}" fill="var(--spec-wood-light)"/>
+              ${circles}
+              <line x1="0" y1="0" x2="${rings * 7.8}" y2="0" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <circle cx="94" cy="0" r="4" fill="var(--data-3)"/>
+            </g>
+            <g transform="translate(415, 92)">
+              <text x="0" y="14" font-family="Geist Mono, monospace" font-size="11" fill="var(--tertiary)" font-weight="600">DENDROCHRONOLOGY DISC</text>
+              <text x="0" y="44" font-family="Literata, serif" font-size="19" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.commonName)}</text>
+              <text x="0" y="68" font-family="Literata, serif" font-style="italic" font-size="14" fill="var(--primary)">${escapeHtml(item.botanicalName)}</text>
+              <text x="0" y="106" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">MEAN WIDTH: ${escapeHtml(rawItem.meanWidth)}</text>
+              <text x="0" y="128" font-family="Geist Mono, monospace" font-size="11" fill="var(--secondary)">SUMMER/WINTER: ${escapeHtml(rawItem.ratio)}</text>
+              <text x="0" y="150" font-family="Geist Mono, monospace" font-size="11" fill="var(--data-3)">TRANSECT: RADIAL CORE</text>
+            </g>
+          </svg>`;
+      }
+
+      // Slot 2: Ring-width index paleoclimate chart
+      return `
+        <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ring Width Chronology Graph">
+          <rect x="20" y="20" width="600" height="400" rx="14" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <text x="56" y="64" font-family="Geist Mono, monospace" font-size="12" fill="var(--tertiary)" font-weight="600">SLOT 2 • EARLYWOOD vs. LATEWOOD RING-WIDTH CHRONOLOGY</text>
+          <line x1="70" y1="330" x2="570" y2="330" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="70" y1="110" x2="70" y2="330" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="70" y1="220" x2="570" y2="220" stroke="var(--outline-variant)" stroke-dasharray="4 4"/>
+          <polyline points="80,250 120,195 160,160 200,265 240,210 280,145 320,185 360,285 400,215 440,155 480,190 520,135 560,175" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="80,295 120,275 160,260 200,305 240,280 280,250 320,270 360,312 400,282 440,255 480,272 520,248 560,266" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="360" cy="285" r="6" fill="var(--data-3)"/>
+          <text x="360" y="308" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-3)">DROUGHT POINTER YEAR</text>
+          <text x="80" y="365" font-family="Geist Mono, monospace" font-size="11" fill="var(--data-1)">&mdash; Earlywood (Summer)</text>
+          <text x="275" y="365" font-family="Geist Mono, monospace" font-size="11" fill="var(--data-2)">&mdash; Latewood (Winter)</text>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // INLINE STUDIO EDIT PERSISTENCE
+    // =========================================================================
+    function commitInlineEdit(el) {
+      if (!appState.studioEdit || !el) return;
+      const field = el.getAttribute(`data-edit-field`);
+      const id = appState.activeSpecimenId;
+      if (!field || !id) return;
+
+      const val = el.textContent.trim();
+      if (!appState.edits[id]) appState.edits[id] = {};
+      appState.edits[id][field] = val;
+
+      const toast = document.getElementById(`studio-save-toast`);
+      if (toast) {
+        toast.textContent = `Saved`;
+        setTimeout(() => { if (toast) toast.textContent = ``; }, 1600);
+      }
+
+      renderLeftPane();
+      persistState();
+    }
+
+    function resetCurrentEdits(btn) {
+      const id = appState.activeSpecimenId;
+      if (!id) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click to Confirm`;
+        setTimeout(() => {
+          if (btn) { btn.dataset.armed = `false`; btn.textContent = `Reset Edits`; }
+        }, 2800);
+        return;
+      }
+      if (btn) { btn.dataset.armed = `false`; btn.textContent = `Reset Edits`; }
+      delete appState.edits[id];
+      renderLeftPane();
+      renderActiveDetail();
+      persistState();
+    }
+
+    function exportEdits() {
+      const rows = [`Collection,Number,CommonName,BotanicalName,LocalName,Characteristics,Uses`];
+      for (const col of COLLECTIONS) {
+        if (col.id === `forestry`) continue;
+        for (const raw of col.items) {
+          const item = getSpecimenEffective(col.id, raw);
+          const csvRow = [col.shortTitle, item.num, item.commonName, item.botanicalName, item.localName, item.characteristics, item.uses]
+            .map(v => `"${String(v || ``).replace(/"/g, `""`)}"`).join(`,`);
+          rows.push(csvRow);
+        }
+      }
+      const csv = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `SCTS_Miran_Sahib_Museum_Catalogue.csv`
+        });
+      }
+    }
+
+    // =========================================================================
+    // TILE 6: J&K FORESTRY INTERACTIVE MODULES & 6x7 TIMBER BOARD
+    // =========================================================================
+    function openTimberBoardView() {
+      appState.viewingBoardInline = true;
+      renderActiveDetail();
+    }
+
+    function closeTimberBoardView() {
+      appState.viewingBoardInline = false;
+      renderActiveDetail();
+    }
+
+    function jumpToBoardSpecimen(timberLabel) {
+      const info = TIMBER_BOARD_DETAILS[timberLabel];
+      if (!info || !info.refs || !info.refs.length) return;
+      const ref = info.refs[0];
+      if (ref.startsWith(`Seed `)) {
+        const sNum = ref.replace(`Seed #`, ``);
+        const matchSeed = CARPOLOGY_DATA.find(s => s.num === sNum);
+        if (matchSeed) openCollection(`carpology`, matchSeed.id);
+        return;
+      }
+      const matchWood = XYLARIUM_DATA.find(x => x.num === ref);
+      if (matchWood) {
+        appState.viewingBoardInline = false;
+        openCollection(`xylarium`, matchWood.id);
+      }
+    }
+
+    function renderComparativeBoardWorkspace(fromXylarium) {
+      const container = document.getElementById(`module-content`);
+      if (!container) return;
+
+      const currentWood = XYLARIUM_DATA.find(x => x.id === appState.activeSpecimenId);
+      const currentBoardKey = currentWood ? currentWood.boardKey : null;
+
+      let colsHtml = ``;
+      for (const colObj of TIMBER_BOARD_COLUMNS) {
+        let slotsHtml = ``;
+        for (let r = 0; r < 7; r++) {
+          const label = colObj.items[r];
+          if (!label) {
+            slotsHtml += `<div class="board-slot is-empty"><span class="board-slot-coord">C${colObj.col}·R${r + 1}</span><span>&mdash;</span></div>`;
+          } else {
+            const info = TIMBER_BOARD_DETAILS[label];
+            const isLinked = Boolean(info);
+            const isCurrent = currentBoardKey === label;
+            const refsText = info ? info.refs.join(`, `) : `Board exhibit`;
+            slotsHtml += `
+              <button class="board-slot ${isLinked ? `is-linked` : ``} ${isCurrent ? `is-current-highlight` : ``}" type="button" onclick="jumpToBoardSpecimen('${escapeHtml(label)}')" title="${info ? escapeHtml(info.note) : escapeHtml(label)}">
+                <span class="board-slot-coord">Col ${colObj.col} &middot; Row ${r + 1}</span>
+                <span class="board-slot-name">${escapeHtml(label)}</span>
+                <span class="board-slot-refs">${escapeHtml(refsText)}</span>
+              </button>`;
+          }
+        }
+        colsHtml += `<div class="board-col"><div class="board-col-head">Column ${colObj.col}</div>${slotsHtml}</div>`;
+      }
+
+      container.innerHTML = `
+        <div class="module-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <div>
+              <h2 class="module-h2">Comparative Suitability of Indian Timbers (6 &times; 7 Exhibit Board)</h2>
+              <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+                Exact SCTS Forest Museum board layout. Click any highlighted register-linked timber to inspect its Xylarium block.
+              </p>
+            </div>
+            ${fromXylarium ? `<button class="action-btn is-primary" type="button" onclick="closeTimberBoardView()">&larr; Return to Specimen Dossier</button>` : ``}
+          </div>
+          <div class="board-grid-6x7">${colsHtml}</div>
+        </div>
+      `;
+    }
+
+    function setZonationBand(idx) {
+      appState.activeZoneIndex = idx;
+      renderForestryModuleWorkspace();
+    }
+
+    function renderForestryModuleWorkspace() {
+      const container = document.getElementById(`module-content`);
+      if (!container) return;
+
+      const modId = appState.activeSpecimenId || `m01`;
+
+      if (modId === `m04`) {
+        renderComparativeBoardWorkspace(false);
+        return;
+      }
+
+      if (modId === `m01`) {
+        container.innerHTML = `
+          <div class="module-panel is-leaf-highlight">
+            <h2 class="module-h2">Soil Conservation Training School, Miran Sahib (Est. 1961)</h2>
+            <p style="margin:0; max-width:75ch; font-size:0.92rem;">
+              Established in 1961 at Miran Sahib, Jammu to impart specialized Soil and Water Conservation training to in-service officials of Forest, Agriculture, Horticulture, State Forest Corporation, and Directorate of Soil Conservation. Entry-level training of Foresters has been conducted since 1992, alongside 6-month Forest Guard and FPF Inspector courses.
+            </p>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-box"><div class="kpi-num">1961</div><div class="kpi-cap">Year Established</div></div>
+            <div class="kpi-box"><div class="kpi-num">1992</div><div class="kpi-cap">Foresters Training Since</div></div>
+            <div class="kpi-box"><div class="kpi-num">5,777</div><div class="kpi-cap">Total Trained (Till Sep 2021)</div></div>
+            <div class="kpi-box"><div class="kpi-num">A &ndash; G</div><div class="kpi-cap">Campus Infrastructure Blocks</div></div>
+          </div>
+          <div class="module-card-grid">
+            <div class="module-panel">
+              <h3 class="module-h3">Training Achievements (Till Sep 2021)</h3>
+              <table class="data-table">
+                <thead><tr><th>Training Programme</th><th class="num-cell">Trainees</th></tr></thead>
+                <tbody>
+                  <tr><td>Online Web Based Training Programmes (Frontline Staff)</td><td class="num-cell">2,519</td></tr>
+                  <tr><td>Soil Conservation Training for Foresters / Dy. Foresters</td><td class="num-cell">968</td></tr>
+                  <tr><td>Basic Forestry Course &mdash; Social Forestry Motivators</td><td class="num-cell">299</td></tr>
+                  <tr><td>GPS, GIS, First Aid, Disaster Mgmt &amp; Revenue Demarcation</td><td class="num-cell">166</td></tr>
+                  <tr><td>Basic Forestry Course &mdash; FPF Inspectors (6 Months)</td><td class="num-cell">67</td></tr>
+                  <tr><td>Refresher Training Courses for Range Officers</td><td class="num-cell">54</td></tr>
+                  <tr><td>One-Week Refresher Course &mdash; Class-IV Employees</td><td class="num-cell">46</td></tr>
+                  <tr><td>Basic Forestry Course &mdash; Social Forestry Workers</td><td class="num-cell">34</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="module-panel">
+              <h3 class="module-h3">Administration &amp; Campus Infrastructure</h3>
+              <p style="margin:0 0 8px 0; font-size:0.86rem;"><strong>Control:</strong> Vests with Principal Chief Conservator of Forests (PCCF), J&amp;K; assisted by CCF (Working Plan Research &amp; Training) and CF (Working Plan Circle). Headed on-campus by a DCF/ACF Principal with Instructors &amp; Curators.</p>
+              <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.55;">
+                <li><strong>Block A (Administrative):</strong> Library, Computer Lab, Forest Museum, 2 Lecture Halls, Conference Hall, Guest Room.</li>
+                <li><strong>Block B (Hostels):</strong> 3 Hostels, Fitness Gym, Recreation Hall, Mess-cum-Dining Hall.</li>
+                <li><strong>Blocks C&ndash;G:</strong> Staff Residences, 24&times;7 Tube Well &amp; Overhead Tank, Gensets, PT Playground, School Bus for field tours.</li>
+              </ul>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (modId === `m02`) {
+        const zones = [
+          { name: `Sub-Tropical Siwalik & Kandi`, elev: `300 – 1,200 m`, desc: `Dry deciduous scrub, riverine khair-sissoo stands, and lower Chir transitions on friable Siwalik sandstones.`, species: [{ col: `xylarium`, id: `x09`, label: `#09 Babool / Kikar` }, { col: `xylarium`, id: `x34`, label: `#34 Tali / Shisham` }, { col: `xylarium`, id: `x02`, label: `#02 Simbhal` }, { col: `carpology`, id: `s12`, label: `Seed #12 Khair` }, { col: `xylarium`, id: `x31`, label: `#31 Saintha` }] },
+          { name: `Sub-Tropical Chir & Transition`, elev: `900 – 1,800 m`, desc: `Resin-rich Pinus roxburghii belts interspersed with Anardana, Dhaman, Timru, and Wild Olive on terraced slopes.`, species: [{ col: `xylarium`, id: `x04`, label: `#04 Chir` }, { col: `xylarium`, id: `x28`, label: `#28 Dhaman` }, { col: `xylarium`, id: `x33`, label: `#33 Timru` }, { col: `xylarium`, id: `x12`, label: `#12 Jatoon (Olive)` }, { col: `xylarium`, id: `x36`, label: `#36 Anardana` }] },
+          { name: `Temperate Conifer & Broadleaf`, elev: `1,600 – 2,900 m`, desc: `Iconic Cedrus deodara, Blue Pine (Kail), Kashmir Walnut, Chinar, Mulberry, and Chikhri boxwood valleys.`, species: [{ col: `xylarium`, id: `x08`, label: `#08 Deodar` }, { col: `xylarium`, id: `x21`, label: `#21 Kail` }, { col: `xylarium`, id: `x24`, label: `#24 Walnut (G.I.)` }, { col: `xylarium`, id: `x20`, label: `#20 Chinar` }, { col: `xylarium`, id: `x16`, label: `#16 Chikhri` }] },
+          { name: `Sub-Alpine & Alpine / Cold Desert`, elev: `2,800 – 4,200+ m`, desc: `Silver Fir, Spruce, Barmi (Taxus), Paper Birch (Bhojpatra) treelines grading into Kuth, Nagchatri, Ratanjot, and Ladakh Wild Rose.`, species: [{ col: `xylarium`, id: `x27`, label: `#27 Fir` }, { col: `xylarium`, id: `x11`, label: `#11 Spruce` }, { col: `xylarium`, id: `x05`, label: `#05 Barmi` }, { col: `xylarium`, id: `x10`, label: `#10 Bhojpatra` }, { col: `carpology`, id: `s19`, label: `Seed #19 Kuth` }] }
+        ];
+        const z = zones[appState.activeZoneIndex] || zones[0];
+        container.innerHTML = `
+          <div class="module-panel">
+            <h2 class="module-h2">Altitudinal Zonation of J&amp;K Forests</h2>
+            <p style="margin:0 0 12px 0; font-size:0.88rem; color:var(--on-surface-variant);">Select an elevation belt to inspect characteristic SCTS register species.</p>
+            <div class="zone-strip">
+              ${zones.map((zn, i) => `
+                <button class="zone-btn ${i === appState.activeZoneIndex ? `is-active` : ``}" type="button" onclick="setZonationBand(${i})">
+                  <div style="font-family:var(--font-label); font-size:0.68rem; opacity:0.85;">${escapeHtml(zn.elev)}</div>
+                  <div style="font-weight:700; font-size:0.86rem; margin-top:3px;">${escapeHtml(zn.name)}</div>
+                </button>
+              `).join(``)}
+            </div>
+          </div>
+          <div class="module-panel is-leaf-highlight">
+            <div style="font-family:var(--font-label); font-size:0.72rem; text-transform:uppercase;">Active Elevation Band &bull; ${escapeHtml(z.elev)}</div>
+            <h3 class="module-h2" style="margin-top:4px;">${escapeHtml(z.name)}</h3>
+            <p style="margin:0 0 14px 0; max-width:68ch;">${escapeHtml(z.desc)}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              ${z.species.map(sp => `
+                <button class="action-btn" type="button" onclick="openCollection('${sp.col}', '${sp.id}')">${escapeHtml(sp.label)} &rarr;</button>
+              `).join(``)}
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Module 3: Silvicultural Systems & Watershed Conservation
+      container.innerHTML = `
+        <div class="module-panel">
+          <h2 class="module-h2">Silvicultural Systems &amp; Soil Conservation Bio-Engineering</h2>
+          <div class="season-strip" style="margin-top:10px;">
+            <span style="font-family:var(--font-label); font-size:0.72rem; font-weight:600; color:var(--secondary);">SCTS FIELD &amp; NURSERY CYCLE</span>
+            <div class="season-cells" aria-label="12 month forestry calendar">
+              <span class="season-cell">J</span><span class="season-cell is-prep">F</span><span class="season-cell is-prep">M</span>
+              <span class="season-cell">A</span><span class="season-cell">M</span><span class="season-cell">J</span>
+              <span class="season-cell is-peak">J</span><span class="season-cell is-peak">A</span><span class="season-cell">S</span>
+              <span class="season-cell is-prep">O</span><span class="season-cell is-prep">N</span><span class="season-cell">D</span>
+            </div>
+          </div>
+        </div>
+        <div class="module-card-grid">
+          <div class="module-panel">
+            <h3 class="module-h3">1. Uniform / Shelterwood System</h3>
+            <p style="margin:0 0 8px 0; font-size:0.86rem;">Applied in workable slopes of <strong>Chir</strong> (<em>Pinus roxburghii</em> #04) and gentle <strong>Deodar</strong> (<em>Cedrus deodara</em> #08, #15) forests to secure even-aged regeneration under seeding fellings.</p>
+            <button class="action-btn" type="button" onclick="openCollection('xylarium', 'x04')">Inspect #04 Chir &rarr;</button>
+          </div>
+          <div class="module-panel">
+            <h3 class="module-h3">2. Selection System (Steep Catchments)</h3>
+            <p style="margin:0 0 8px 0; font-size:0.86rem;">Preserves continuous canopy cover on fragile Himalayan slopes of <strong>Fir</strong> (#27), <strong>Spruce</strong> (#11, #18), and <strong>Kail</strong> (#21, #26) to prevent surface runoff and landslides.</p>
+            <button class="action-btn" type="button" onclick="openCollection('xylarium', 'x27')">Inspect #27 Fir &rarr;</button>
+          </div>
+          <div class="module-panel">
+            <h3 class="module-h3">3. Coppice &amp; Fodder Agroforestry</h3>
+            <p style="margin:0 0 8px 0; font-size:0.86rem;">High-resprout management for fuelwood, implements, and fodder species: <strong>Dhaie</strong> (#01), <strong>Dhaman</strong> (#28), <strong>Tut</strong> (#23), and <strong>Babool / Kikar</strong> (#09, #40).</p>
+            <button class="action-btn" type="button" onclick="openCollection('xylarium', 'x28')">Inspect #28 Dhaman &rarr;</button>
+          </div>
+          <div class="module-panel is-leaf-highlight">
+            <h3 class="module-h3">4. Watershed Bio-Engineering Binders</h3>
+            <p style="margin:0 0 8px 0; font-size:0.86rem;">Root-anchoring species explicitly flagged as soil binders in the SCTS register: <strong>Robinia</strong> (#13), <strong>Saintha</strong> (#31), <strong>Timru</strong> (#33), <strong>Shisham</strong> (#34), and <strong>Anardana</strong> (#36).</p>
+            <button class="action-btn" type="button" onclick="openCollection('xylarium', 'x31')">Inspect #31 Saintha &rarr;</button>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener(`click`, function(e) {
+      const group = document.querySelector(`.search-field-group`);
+      if (group && !group.contains(e.target)) {
+        closeSearchDropdown();
+      }
+    });
+
+    async function initMuseum() {
+      await loadPersistedState();
+      renderOverviewTiles();
+      applyThemeAndEditUI();
+      renderSearchResults(``);
+
+      if (appState.activeCollectionId && getCollection(appState.activeCollectionId)) {
+        openCollection(appState.activeCollectionId, appState.activeSpecimenId);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initMuseum();
+  </script>
+</body>
+</html>
